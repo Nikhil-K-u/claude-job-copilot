@@ -1,0 +1,1147 @@
+{
+  "_comment": "Companies whose own career boards ats-search reads. Add verified entries with: bun run cli/src/cli.ts discover \"<Company>\" --write. Never guess a slug by hand without a discover run - a wrong slug returns 404 (reported under meta.missingBoards).",
+  "companies": [
+    {
+      "name": "Glean",
+      "ats": "greenhouse",
+      "slug": "gleanwork",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 130 jobs, 24 in India"
+    },
+    {
+      "name": "Zscaler",
+      "ats": "greenhouse",
+      "slug": "zscaler",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 380 jobs, 71 in India"
+    },
+    {
+      "name": "Rubrik",
+      "ats": "greenhouse",
+      "slug": "rubrik",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 140 jobs, 33 in India"
+    },
+    {
+      "name": "Cloudflare",
+      "ats": "greenhouse",
+      "slug": "cloudflare",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 394 jobs, 1 in India"
+    },
+    {
+      "name": "Okta",
+      "ats": "greenhouse",
+      "slug": "okta",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 333 jobs, 98 in India"
+    },
+    {
+      "name": "Netskope",
+      "ats": "greenhouse",
+      "slug": "netskope",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 148 jobs, 23 in India"
+    },
+    {
+      "name": "Druva",
+      "ats": "greenhouse",
+      "slug": "druva",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 35 jobs, 12 in India"
+    },
+    {
+      "name": "CloudSEK",
+      "ats": "greenhouse",
+      "slug": "cloudsek",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 15 jobs, 12 in India"
+    },
+    {
+      "name": "Celonis",
+      "ats": "greenhouse",
+      "slug": "celonis",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 253 jobs, 33 in India"
+    },
+    {
+      "name": "Databricks",
+      "ats": "greenhouse",
+      "slug": "databricks",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 888 jobs, 97 in India"
+    },
+    {
+      "name": "MongoDB",
+      "ats": "greenhouse",
+      "slug": "mongodb",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 396 jobs, 77 in India"
+    },
+    {
+      "name": "Twilio",
+      "ats": "greenhouse",
+      "slug": "twilio",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 138 jobs, 14 in India"
+    },
+    {
+      "name": "Stripe",
+      "ats": "greenhouse",
+      "slug": "stripe",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 701 jobs, 41 in India"
+    },
+    {
+      "name": "GitLab",
+      "ats": "greenhouse",
+      "slug": "gitlab",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 199 jobs, 30 in India"
+    },
+    {
+      "name": "Elastic",
+      "ats": "greenhouse",
+      "slug": "elastic",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 384 jobs, 15 in India"
+    },
+    {
+      "name": "Confluent",
+      "ats": "ashby",
+      "slug": "confluent",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 20 jobs, 1 in India"
+    },
+    {
+      "name": "Sarvam AI",
+      "ats": "ashby",
+      "slug": "sarvam",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 61 jobs, 61 in India"
+    },
+    {
+      "name": "Observe.AI",
+      "ats": "greenhouse",
+      "slug": "observeai",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 14 jobs, 6 in India"
+    },
+    {
+      "name": "Zeta",
+      "ats": "lever",
+      "slug": "zeta",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 22 jobs, 20 in India"
+    },
+    {
+      "name": "CRED",
+      "ats": "lever",
+      "slug": "cred",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 12 jobs, 11 in India"
+    },
+    {
+      "name": "Groww",
+      "ats": "greenhouse",
+      "slug": "groww",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 7 jobs, 7 in India"
+    },
+    {
+      "name": "Meesho",
+      "ats": "lever",
+      "slug": "meesho",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 54 jobs, 53 in India"
+    },
+    {
+      "name": "Toast",
+      "ats": "greenhouse",
+      "slug": "toast",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 345 jobs, 17 in India"
+    },
+    {
+      "name": "Airbnb",
+      "ats": "greenhouse",
+      "slug": "airbnb",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 159 jobs, 8 in India"
+    },
+    {
+      "name": "Bureau",
+      "ats": "ashby",
+      "slug": "bureau",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 16 jobs, 16 in India"
+    },
+    {
+      "name": "ElevenLabs",
+      "ats": "ashby",
+      "slug": "elevenlabs",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 207 jobs, 16 in India"
+    },
+    {
+      "name": "Tekion",
+      "ats": "ashby",
+      "slug": "tekion",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 115 jobs, 90 in India"
+    },
+    {
+      "name": "Hevo Data",
+      "ats": "lever",
+      "slug": "hevodata",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 52 jobs, 50 in India"
+    },
+    {
+      "name": "Atlan",
+      "ats": "ashby",
+      "slug": "atlan",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 8 jobs, 6 in India"
+    },
+    {
+      "name": "InMobi",
+      "ats": "greenhouse",
+      "slug": "inmobi",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: 71 jobs, 36 in India"
+    },
+    {
+      "name": "NVIDIA",
+      "ats": "workday",
+      "slug": "nvidia",
+      "instance": "wd5",
+      "site": "NVIDIAExternalCareerSite",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: live board, 274 postings matching \"India\""
+    },
+    {
+      "name": "CrowdStrike",
+      "ats": "workday",
+      "slug": "crowdstrike",
+      "instance": "wd5",
+      "site": "crowdstrikecareers",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: live board, 44 postings matching \"India\""
+    },
+    {
+      "name": "Salesforce",
+      "ats": "workday",
+      "slug": "salesforce",
+      "instance": "wd12",
+      "site": "External_Career_Site",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: live board, 248 postings matching \"India\""
+    },
+    {
+      "name": "PwC",
+      "ats": "workday",
+      "slug": "pwc",
+      "instance": "wd3",
+      "site": "Global_Experienced_Careers",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: live board, 97 postings matching \"India\""
+    },
+    {
+      "name": "Visa",
+      "ats": "workday",
+      "slug": "visa",
+      "instance": "wd5",
+      "site": "Visa",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: live board, 81 postings matching \"India\""
+    },
+    {
+      "name": "Mastercard",
+      "ats": "workday",
+      "slug": "mastercard",
+      "instance": "wd1",
+      "site": "CorporateCareers",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: live board, 246 postings matching \"India\""
+    },
+    {
+      "name": "PayPal",
+      "ats": "workday",
+      "slug": "paypal",
+      "instance": "wd1",
+      "site": "jobs",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: live board, 13 postings matching \"India\""
+    },
+    {
+      "name": "Wells Fargo",
+      "ats": "workday",
+      "slug": "wf",
+      "instance": "wd1",
+      "site": "WellsFargoJobs",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: live board, 162 postings matching \"India\""
+    },
+    {
+      "name": "State Street",
+      "ats": "workday",
+      "slug": "statestreet",
+      "instance": "wd1",
+      "site": "Global",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: live board, 418 postings matching \"India\""
+    },
+    {
+      "name": "F5",
+      "ats": "workday",
+      "slug": "ffive",
+      "instance": "wd5",
+      "site": "f5jobs",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: live board, 27 postings matching \"India\""
+    },
+    {
+      "name": "Amgen",
+      "ats": "workday",
+      "slug": "amgen",
+      "instance": "wd1",
+      "site": "Careers",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: live board, 500 postings matching \"India\""
+    },
+    {
+      "name": "Boeing",
+      "ats": "workday",
+      "slug": "boeing",
+      "instance": "wd1",
+      "site": "EXTERNAL_CAREERS",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: live board, 8 postings matching \"India\""
+    },
+    {
+      "name": "Automation Anywhere",
+      "ats": "workday",
+      "slug": "automationanywhere",
+      "instance": "wd5",
+      "site": "AutomationAnywhereJobs",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: live board, 13 postings matching \"India\""
+    },
+    {
+      "name": "Fractal",
+      "ats": "workday",
+      "slug": "fractal",
+      "instance": "wd1",
+      "site": "Careers",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: live board, 94 postings matching \"India\""
+    },
+    {
+      "name": "HPE",
+      "ats": "workday",
+      "slug": "hpe",
+      "instance": "wd5",
+      "site": "Jobsathpe",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: live board, 335 postings matching \"India\""
+    },
+    {
+      "name": "Intel",
+      "ats": "workday",
+      "slug": "intel",
+      "instance": "wd1",
+      "site": "External",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: live board, 56 postings matching \"India\""
+    },
+    {
+      "name": "Micron",
+      "ats": "workday",
+      "slug": "micron",
+      "instance": "wd1",
+      "site": "External",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: live board, 329 postings matching \"India\""
+    },
+    {
+      "name": "CDK Global",
+      "ats": "workday",
+      "slug": "cdk",
+      "instance": "wd1",
+      "site": "CDK",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: live board, 3 postings matching \"India\""
+    },
+    {
+      "name": "Blue Yonder",
+      "ats": "workday",
+      "slug": "jda",
+      "instance": "wd5",
+      "site": "JDA_Careers",
+      "enabled": true,
+      "notes": "discovered 2026-09-27: live board, 81 postings matching \"India\""
+    },
+    {
+      "name": "Atlassian",
+      "ats": "icims",
+      "slug": "careers-apac-atlassian",
+      "enabled": true,
+      "notes": "discovered 2026-10-05: 69 live postings in sitemap (locations resolved per posting at search time)"
+    },
+    {
+      "name": "Atlassian Global",
+      "ats": "icims",
+      "slug": "globalcareers-atlassian",
+      "enabled": true,
+      "notes": "discovered 2026-10-05: 98 live postings in sitemap (locations resolved per posting at search time)"
+    },
+    {
+      "name": "Jane Street",
+      "ats": "greenhouse",
+      "slug": "janestreet",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 231 jobs, 0 in India"
+    },
+    {
+      "name": "Tower Research Capital",
+      "ats": "greenhouse",
+      "slug": "towerresearchcapital",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 93 jobs, 11 in India"
+    },
+    {
+      "name": "Graviton Research Capital",
+      "ats": "greenhouse",
+      "slug": "gravitonresearchcapital",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 19 jobs, 14 in India"
+    },
+    {
+      "name": "IMC Trading",
+      "ats": "greenhouse",
+      "slug": "imc",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 170 jobs, 17 in India"
+    },
+    {
+      "name": "WorldQuant",
+      "ats": "greenhouse",
+      "slug": "worldquant",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 96 jobs, 8 in India"
+    },
+    {
+      "name": "Jump Trading",
+      "ats": "greenhouse",
+      "slug": "jumptrading",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 110 jobs, 4 in India"
+    },
+    {
+      "name": "Swiggy",
+      "ats": "smartrecruiters",
+      "slug": "swiggy",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 169 jobs, 167 in India"
+    },
+    {
+      "name": "Freshworks",
+      "ats": "smartrecruiters",
+      "slug": "freshworks",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 123 jobs, 31 in India"
+    },
+    {
+      "name": "Coinbase",
+      "ats": "greenhouse",
+      "slug": "coinbase",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 226 jobs, 9 in India"
+    },
+    {
+      "name": "Datadog",
+      "ats": "greenhouse",
+      "slug": "datadog",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 440 jobs, 8 in India"
+    },
+    {
+      "name": "Snowflake",
+      "ats": "ashby",
+      "slug": "snowflake",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 350 jobs, 12 in India"
+    },
+    {
+      "name": "Grab",
+      "ats": "smartrecruiters",
+      "slug": "grab",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 454 jobs, 12 in India"
+    },
+    {
+      "name": "Notion",
+      "ats": "ashby",
+      "slug": "notion",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 135 jobs, 4 in India"
+    },
+    {
+      "name": "Figma",
+      "ats": "greenhouse",
+      "slug": "figma",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 162 jobs, 2 in India"
+    },
+    {
+      "name": "Anthropic",
+      "ats": "greenhouse",
+      "slug": "anthropic",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 644 jobs, 4 in India"
+    },
+    {
+      "name": "OpenAI",
+      "ats": "ashby",
+      "slug": "openai",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 823 jobs, 10 in India"
+    },
+    {
+      "name": "Scale AI",
+      "ats": "greenhouse",
+      "slug": "scaleai",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 188 jobs, 1 in India"
+    },
+    {
+      "name": "Sumo Logic",
+      "ats": "greenhouse",
+      "slug": "sumologic",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 9 jobs, 5 in India"
+    },
+    {
+      "name": "Fivetran",
+      "ats": "greenhouse",
+      "slug": "fivetran",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 184 jobs, 18 in India"
+    },
+    {
+      "name": "Hudson River Trading",
+      "ats": "greenhouse",
+      "slug": "wehrtyou",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 87 jobs, 1 in India"
+    },
+    {
+      "name": "Optiver",
+      "ats": "greenhouse",
+      "slug": "optiverus",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 164 jobs, 4 in India"
+    },
+    {
+      "name": "Squarepoint",
+      "ats": "greenhouse",
+      "slug": "squarepointcapital",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 88 jobs, 23 in India"
+    },
+    {
+      "name": "AlphaGrep",
+      "ats": "greenhouse",
+      "slug": "alphagrepsecurities",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 15 jobs, 7 in India"
+    },
+    {
+      "name": "Razorpay",
+      "ats": "greenhouse",
+      "slug": "razorpaysoftwareprivatelimited",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 19 jobs, 16 in India"
+    },
+    {
+      "name": "Harness",
+      "ats": "greenhouse",
+      "slug": "harnessinc",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 67 jobs, 13 in India"
+    },
+    {
+      "name": "SentinelOne",
+      "ats": "greenhouse",
+      "slug": "sentinellabs",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 253 jobs, 11 in India"
+    },
+    {
+      "name": "Wiz",
+      "ats": "greenhouse",
+      "slug": "wizinc",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: 130 jobs, 10 in India"
+    },
+    {
+      "name": "Cisco",
+      "ats": "workday",
+      "slug": "cisco",
+      "instance": "wd5",
+      "site": "Cisco_Careers",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: live board, 323 postings matching \"India\""
+    },
+    {
+      "name": "Adobe",
+      "ats": "workday",
+      "slug": "adobe",
+      "instance": "wd5",
+      "site": "external_experienced",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: live board, 85 postings matching \"India\""
+    },
+    {
+      "name": "Citi",
+      "ats": "workday",
+      "slug": "citi",
+      "instance": "wd5",
+      "site": "2",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: live board, 500 postings matching \"India\""
+    },
+    {
+      "name": "Cohesity",
+      "ats": "workday",
+      "slug": "cohesity",
+      "instance": "wd5",
+      "site": "Cohesity_Careers",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: live board, 20 postings matching \"India\""
+    },
+    {
+      "name": "Sprinklr",
+      "ats": "workday",
+      "slug": "sprinklr",
+      "instance": "wd1",
+      "site": "careers",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: live board, 21 postings matching \"India\""
+    },
+    {
+      "name": "Autodesk",
+      "ats": "workday",
+      "slug": "autodesk",
+      "instance": "wd1",
+      "site": "Ext",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: live board, 39 postings matching \"India\""
+    },
+    {
+      "name": "Target",
+      "ats": "workday",
+      "slug": "target",
+      "instance": "wd5",
+      "site": "targetcareers",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: live board, 309 postings matching \"India\""
+    },
+    {
+      "name": "Zendesk",
+      "ats": "workday",
+      "slug": "zendesk",
+      "instance": "wd1",
+      "site": "zendesk",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: live board, 18 postings matching \"India\""
+    },
+    {
+      "name": "Qualys",
+      "ats": "workday",
+      "slug": "qualys",
+      "instance": "wd5",
+      "site": "Careers",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: live board, 10 postings matching \"India\""
+    },
+    {
+      "name": "Workday",
+      "ats": "workday",
+      "slug": "workday",
+      "instance": "wd5",
+      "site": "Workday",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: live board, 25 postings matching \"India\""
+    },
+    {
+      "name": "Barclays",
+      "ats": "workday",
+      "slug": "barclays",
+      "instance": "wd3",
+      "site": "External_Career_Site_Barclays",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: live board, 21 postings matching \"India\""
+    },
+    {
+      "name": "Nasdaq",
+      "ats": "workday",
+      "slug": "nasdaq",
+      "instance": "wd1",
+      "site": "Global_External_Site",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: live board, 34 postings matching \"India\""
+    },
+    {
+      "name": "KLA",
+      "ats": "workday",
+      "slug": "kla",
+      "instance": "wd1",
+      "site": "Search",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: live board, 131 postings matching \"India\""
+    },
+    {
+      "name": "Gartner",
+      "ats": "workday",
+      "slug": "gartner",
+      "instance": "wd5",
+      "site": "EXT",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: live board, 48 postings matching \"India\""
+    },
+    {
+      "name": "Thomson Reuters",
+      "ats": "workday",
+      "slug": "thomsonreuters",
+      "instance": "wd5",
+      "site": "External_Career_Site",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: live board, 40 postings matching \"India\""
+    },
+    {
+      "name": "Motorola Solutions",
+      "ats": "workday",
+      "slug": "motorolasolutions",
+      "instance": "wd5",
+      "site": "Careers",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: live board, 78 postings matching \"India\""
+    },
+    {
+      "name": "Deutsche Bank",
+      "ats": "workday",
+      "slug": "db",
+      "instance": "wd3",
+      "site": "DBWebSite",
+      "enabled": true,
+      "notes": "discovered 2026-10-06: live board, 309 postings matching \"India\""
+    },
+    {
+      "name": "JPMorgan Chase",
+      "ats": "oracle",
+      "slug": "jpmc.fa.oraclecloud.com",
+      "site": "CX_1001",
+      "enabled": true,
+      "notes": "Oracle Recruiting Cloud, added 2026-10-06: ~303 India postings"
+    },
+    {
+      "name": "EXL",
+      "ats": "oracle",
+      "slug": "fa-ewjt-saasfaprod1.fa.ocs.oraclecloud.com",
+      "site": "CX_1",
+      "enabled": true,
+      "notes": "Oracle Recruiting Cloud, added 2026-10-06"
+    },
+    {
+      "name": "American Express",
+      "ats": "oracle",
+      "slug": "egug.fa.us2.oraclecloud.com",
+      "site": "CX_1",
+      "enabled": true,
+      "notes": "Oracle Recruiting Cloud, added 2026-10-06"
+    },
+    {
+      "name": "Microsoft",
+      "ats": "eightfold",
+      "slug": "apply.careers.microsoft.com",
+      "site": "microsoft.com",
+      "enabled": true,
+      "notes": "Eightfold PCSX (robots allows /api/pcsx), added 2026-10-06: ~236 India postings"
+    },
+    {
+      "name": "Amazon",
+      "ats": "amazon",
+      "slug": "amazon",
+      "enabled": true,
+      "notes": "amazon.jobs search.json (robots allows), added 2026-10-06: ~2,300 India postings"
+    },
+    {
+      "name": "Ciena",
+      "ats": "workday",
+      "slug": "ciena",
+      "instance": "wd5",
+      "site": "Careers",
+      "enabled": true,
+      "notes": "discovered 2026-11-18: live board, 15 postings matching \"India\""
+    },
+    {
+      "name": "Deepgram",
+      "ats": "ashby",
+      "slug": "deepgram",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 40 jobs, 1 in India"
+    },
+    {
+      "name": "Zapier",
+      "ats": "ashby",
+      "slug": "zapier",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 9 jobs, 1 in India"
+    },
+    {
+      "name": "Boomi",
+      "ats": "greenhouse",
+      "slug": "boomilp",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 43 jobs, 1 in India"
+    },
+    {
+      "name": "Hootsuite",
+      "ats": "greenhouse",
+      "slug": "hootsuite",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 16 jobs, 1 in India"
+    },
+    {
+      "name": "Spotify",
+      "ats": "lever",
+      "slug": "spotify",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 97 jobs, 1 in India"
+    },
+    {
+      "name": "Sophos",
+      "ats": "ashby",
+      "slug": "sophos",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 76 jobs, 17 in India"
+    },
+    {
+      "name": "Abnormal Security",
+      "ats": "greenhouse",
+      "slug": "abnormalsecurity",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 83 jobs, 10 in India"
+    },
+    {
+      "name": "Socure",
+      "ats": "ashby",
+      "slug": "socure",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 81 jobs, 4 in India"
+    },
+    {
+      "name": "Paytm",
+      "ats": "lever",
+      "slug": "paytm",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 197 jobs, 171 in India"
+    },
+    {
+      "name": "Mindtickle",
+      "ats": "lever",
+      "slug": "mindtickle",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 17 jobs, 16 in India"
+    },
+    {
+      "name": "Sigmoid",
+      "ats": "greenhouse",
+      "slug": "sigmoid",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 43 jobs, 38 in India"
+    },
+    {
+      "name": "Coursera",
+      "ats": "greenhouse",
+      "slug": "coursera",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 37 jobs, 3 in India"
+    },
+    {
+      "name": "Agoda",
+      "ats": "greenhouse",
+      "slug": "agoda",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 334 jobs, 15 in India"
+    },
+    {
+      "name": "New Relic",
+      "ats": "greenhouse",
+      "slug": "newrelic",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 42 jobs, 4 in India"
+    },
+    {
+      "name": "JFrog",
+      "ats": "greenhouse",
+      "slug": "jfrog",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 82 jobs, 6 in India"
+    },
+    {
+      "name": "Kong",
+      "ats": "ashby",
+      "slug": "kong",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 122 jobs, 12 in India"
+    },
+    {
+      "name": "Redis",
+      "ats": "ashby",
+      "slug": "redis",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 29 jobs, 2 in India"
+    },
+    {
+      "name": "Yugabyte",
+      "ats": "greenhouse",
+      "slug": "yugabyte",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 19 jobs, 4 in India"
+    },
+    {
+      "name": "Turing",
+      "ats": "greenhouse",
+      "slug": "turing",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 31 jobs, 5 in India"
+    },
+    {
+      "name": "Zinier",
+      "ats": "greenhouse",
+      "slug": "zinier",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 26 jobs, 13 in India"
+    },
+    {
+      "name": "Commvault",
+      "ats": "greenhouse",
+      "slug": "commvault",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 58 jobs, 10 in India"
+    },
+    {
+      "name": "ServiceNow",
+      "ats": "smartrecruiters",
+      "slug": "servicenow",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 972 jobs, 74 in India"
+    },
+    {
+      "name": "Gen Digital",
+      "ats": "ashby",
+      "slug": "gen-digital",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 88 jobs, 11 in India"
+    },
+    {
+      "name": "Arista Networks",
+      "ats": "smartrecruiters",
+      "slug": "aristanetworks",
+      "enabled": true,
+      "notes": "discovered 2026-11-27: 219 jobs, 25 in India"
+    },
+    {
+      "name": "Proofpoint",
+      "ats": "workday",
+      "slug": "proofpoint",
+      "instance": "wd5",
+      "site": "proofpointcareers",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 20 India matches"
+    },
+    {
+      "name": "Rapid7",
+      "ats": "workday",
+      "slug": "mymoose",
+      "instance": "wd1",
+      "site": "careers",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 6 India matches"
+    },
+    {
+      "name": "Trellix",
+      "ats": "workday",
+      "slug": "trellix",
+      "instance": "wd1",
+      "site": "EnterpriseCareers",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 16 India matches"
+    },
+    {
+      "name": "Broadcom",
+      "ats": "workday",
+      "slug": "broadcom",
+      "instance": "wd1",
+      "site": "External_Career",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 3 India matches"
+    },
+    {
+      "name": "HP",
+      "ats": "workday",
+      "slug": "hp",
+      "instance": "wd5",
+      "site": "ExternalCareerSite",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 102 India matches"
+    },
+    {
+      "name": "McKesson",
+      "ats": "workday",
+      "slug": "mckesson",
+      "instance": "wd3",
+      "site": "External_Careers",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 30 India matches"
+    },
+    {
+      "name": "Amadeus",
+      "ats": "workday",
+      "slug": "amadeus",
+      "instance": "wd502",
+      "site": "jobs",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 19 India matches"
+    },
+    {
+      "name": "Kyndryl",
+      "ats": "workday",
+      "slug": "kyndryl",
+      "instance": "wd5",
+      "site": "KyndrylProfessionalCareers",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 5 India matches"
+    },
+    {
+      "name": "PTC",
+      "ats": "workday",
+      "slug": "ptc",
+      "instance": "wd1",
+      "site": "PTC",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 29 India matches"
+    },
+    {
+      "name": "ZEISS",
+      "ats": "workday",
+      "slug": "zeissgroup",
+      "instance": "wd3",
+      "site": "External",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 128 India matches"
+    },
+    {
+      "name": "Commonwealth Bank",
+      "ats": "workday",
+      "slug": "cba",
+      "instance": "wd3",
+      "site": "CommBank_Careers",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 102 India matches"
+    },
+    {
+      "name": "Morgan Stanley",
+      "ats": "workday",
+      "slug": "ms",
+      "instance": "wd5",
+      "site": "External",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 90 India matches"
+    },
+    {
+      "name": "Lloyds Technology Centre",
+      "ats": "workday",
+      "slug": "lbg",
+      "instance": "wd3",
+      "site": "Lloyds_Technology_Centre",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 41 India matches"
+    },
+    {
+      "name": "Cadence",
+      "ats": "workday",
+      "slug": "cadence",
+      "instance": "wd1",
+      "site": "External_Careers",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 220 India matches"
+    },
+    {
+      "name": "Philips",
+      "ats": "workday",
+      "slug": "philips",
+      "instance": "wd3",
+      "site": "jobs-and-careers",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 111 India matches"
+    },
+    {
+      "name": "GlobalFoundries",
+      "ats": "workday",
+      "slug": "globalfoundries",
+      "instance": "wd1",
+      "site": "External",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 119 India matches"
+    },
+    {
+      "name": "Levi Strauss",
+      "ats": "workday",
+      "slug": "levistraussandco",
+      "instance": "wd5",
+      "site": "external",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 41 India matches"
+    },
+    {
+      "name": "Aptiv",
+      "ats": "workday",
+      "slug": "aptiv",
+      "instance": "wd5",
+      "site": "APTIV_CAREERS",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 193 India matches"
+    },
+    {
+      "name": "Unisys",
+      "ats": "workday",
+      "slug": "unisys",
+      "instance": "wd5",
+      "site": "External",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 88 India matches"
+    },
+    {
+      "name": "Walmart Global Tech",
+      "ats": "workday",
+      "slug": "walmart",
+      "instance": "wd504",
+      "site": "WalmartExternal",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board"
+    },
+    {
+      "name": "Expedia",
+      "ats": "workday",
+      "slug": "expedia",
+      "instance": "wd108",
+      "site": "search",
+      "enabled": true,
+      "notes": "discovered 2026-11-27 via web search + discover: live board, 11 India matches"
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+ "_comment": "Global /scrape searches (2026-10-18: apply worldwide where the employer sponsors a visa, and to remote jobs workable from India). Run with: python3 tools/run_portals.py <run> --config .claude/skills/job-scraper/portal_queries_global.json. Pool with --input \"linkedin-search=<run>/li_*.json\" --input \"ats-search=<run>/ats_*.json\". Postings arrive tagged abroad=true (filters.json abroad_policy); enrich_jobs.py reads sponsorship / remote-eligibility from the full body and gemini_tasks.py fit drops explicit no-sponsorship and region-locked remote jobs. Kept separate from portal_queries.json so the India run is unchanged.",
+ "jobage_days": 7,
+ "portals": {
+  "linkedin-search": {
+   "page_size": 10,
+   "pages": 2,
+   "searches": [
+    {
+     "query": "Software Engineer visa sponsorship",
+     "location": "Germany"
+    },
+    {
+     "query": "Junior Software Engineer relocation",
+     "location": "Germany"
+    },
+    {
+     "query": "Graduate Software Engineer visa sponsorship",
+     "location": "Germany"
+    },
+    {
+     "query": "AI Engineer visa sponsorship",
+     "location": "Germany"
+    },
+    {
+     "query": "Security Engineer visa sponsorship",
+     "location": "Germany"
+    },
+    {
+     "query": "Backend Engineer Java visa sponsorship",
+     "location": "Germany"
+    },
+    {
+     "query": "Software Engineer visa sponsorship",
+     "location": "Netherlands"
+    },
+    {
+     "query": "Junior Software Engineer relocation",
+     "location": "Netherlands"
+    },
+    {
+     "query": "Graduate Software Engineer visa sponsorship",
+     "location": "Netherlands"
+    },
+    {
+     "query": "AI Engineer visa sponsorship",
+     "location": "Netherlands"
+    },
+    {
+     "query": "Security Engineer visa sponsorship",
+     "location": "Netherlands"
+    },
+    {
+     "query": "Backend Engineer Java visa sponsorship",
+     "location": "Netherlands"
+    },
+    {
+     "query": "Software Engineer visa sponsorship",
+     "location": "Ireland"
+    },
+    {
+     "query": "Junior Software Engineer relocation",
+     "location": "Ireland"
+    },
+    {
+     "query": "Graduate Software Engineer visa sponsorship",
+     "location": "Ireland"
+    },
+    {
+     "query": "AI Engineer visa sponsorship",
+     "location": "Ireland"
+    },
+    {
+     "query": "Security Engineer visa sponsorship",
+     "location": "Ireland"
+    },
+    {
+     "query": "Backend Engineer Java visa sponsorship",
+     "location": "Ireland"
+    },
+    {
+     "query": "Software Engineer visa sponsorship",
+     "location": "United Kingdom"
+    },
+    {
+     "query": "Junior Software Engineer relocation",
+     "location": "United Kingdom"
+    },
+    {
+     "query": "Graduate Software Engineer visa sponsorship",
+     "location": "United Kingdom"
+    },
+    {
+     "query": "AI Engineer visa sponsorship",
+     "location": "United Kingdom"
+    },
+    {
+     "query": "Security Engineer visa sponsorship",
+     "location": "United Kingdom"
+    },
+    {
+     "query": "Backend Engineer Java visa sponsorship",
+     "location": "United Kingdom"
+    },
+    {
+     "query": "Software Engineer visa sponsorship",
+     "location": "Singapore"
+    },
+    {
+     "query": "Junior Software Engineer relocation",
+     "location": "Singapore"
+    },
+    {
+     "query": "Graduate Software Engineer visa sponsorship",
+     "location": "Singapore"
+    },
+    {
+     "query": "AI Engineer visa sponsorship",
+     "location": "Singapore"
+    },
+    {
+     "query": "Security Engineer visa sponsorship",
+     "location": "Singapore"
+    },
+    {
+     "query": "Backend Engineer Java visa sponsorship",
+     "location": "Singapore"
+    },
+    {
+     "query": "Software Engineer visa sponsorship",
+     "location": "United Arab Emirates"
+    },
+    {
+     "query": "Junior Software Engineer relocation",
+     "location": "United Arab Emirates"
+    },
+    {
+     "query": "Graduate Software Engineer visa sponsorship",
+     "location": "United Arab Emirates"
+    },
+    {
+     "query": "AI Engineer visa sponsorship",
+     "location": "United Arab Emirates"
+    },
+    {
+     "query": "Security Engineer visa sponsorship",
+     "location": "United Arab Emirates"
+    },
+    {
+     "query": "Backend Engineer Java visa sponsorship",
+     "location": "United Arab Emirates"
+    },
+    {
+     "query": "Software Engineer visa sponsorship",
+     "location": "Japan"
+    },
+    {
+     "query": "Junior Software Engineer relocation",
+     "location": "Japan"
+    },
+    {
+     "query": "Graduate Software Engineer visa sponsorship",
+     "location": "Japan"
+    },
+    {
+     "query": "AI Engineer visa sponsorship",
+     "location": "Japan"
+    },
+    {
+     "query": "Security Engineer visa sponsorship",
+     "location": "Japan"
+    },
+    {
+     "query": "Backend Engineer Java visa sponsorship",
+     "location": "Japan"
+    },
+    {
+     "query": "Software Engineer visa sponsorship",
+     "location": "Canada"
+    },
+    {
+     "query": "Junior Software Engineer relocation",
+     "location": "Canada"
+    },
+    {
+     "query": "Graduate Software Engineer visa sponsorship",
+     "location": "Canada"
+    },
+    {
+     "query": "AI Engineer visa sponsorship",
+     "location": "Canada"
+    },
+    {
+     "query": "Security Engineer visa sponsorship",
+     "location": "Canada"
+    },
+    {
+     "query": "Backend Engineer Java visa sponsorship",
+     "location": "Canada"
+    },
+    {
+     "query": "Software Engineer visa sponsorship",
+     "location": "Australia"
+    },
+    {
+     "query": "Junior Software Engineer relocation",
+     "location": "Australia"
+    },
+    {
+     "query": "Graduate Software Engineer visa sponsorship",
+     "location": "Australia"
+    },
+    {
+     "query": "AI Engineer visa sponsorship",
+     "location": "Australia"
+    },
+    {
+     "query": "Security Engineer visa sponsorship",
+     "location": "Australia"
+    },
+    {
+     "query": "Backend Engineer Java visa sponsorship",
+     "location": "Australia"
+    },
+    {
+     "query": "Software Engineer visa sponsorship",
+     "location": "United States"
+    },
+    {
+     "query": "Junior Software Engineer relocation",
+     "location": "United States"
+    },
+    {
+     "query": "Graduate Software Engineer visa sponsorship",
+     "location": "United States"
+    },
+    {
+     "query": "AI Engineer visa sponsorship",
+     "location": "United States"
+    },
+    {
+     "query": "Security Engineer visa sponsorship",
+     "location": "United States"
+    },
+    {
+     "query": "Backend Engineer Java visa sponsorship",
+     "location": "United States"
+    },
+    {
+     "query": "Junior Software Engineer",
+     "location": "Worldwide",
+     "remote": "remote"
+    },
+    {
+     "query": "Software Engineer",
+     "location": "Worldwide",
+     "remote": "remote"
+    },
+    {
+     "query": "Backend Engineer",
+     "location": "Worldwide",
+     "remote": "remote"
+    },
+    {
+     "query": "AI Engineer",
+     "location": "Worldwide",
+     "remote": "remote"
+    },
+    {
+     "query": "LLM Engineer",
+     "location": "Worldwide",
+     "remote": "remote"
+    },
+    {
+     "query": "Security Engineer",
+     "location": "Worldwide",
+     "remote": "remote"
+    },
+    {
+     "query": "SOC Analyst",
+     "location": "Worldwide",
+     "remote": "remote"
+    },
+    {
+     "query": "Python Developer",
+     "location": "Worldwide",
+     "remote": "remote"
+    },
+    {
+     "query": "Java Developer",
+     "location": "Worldwide",
+     "remote": "remote"
+    }
+   ]
+  },
+  "ats-search": {
+   "query": "software engineer,software developer,backend,SDE,associate software,associate engineer,graduate engineer,engineer I,early career,new grad,university graduate,graduate,junior,entry level,AI,LLM,GenAI,ML,Machine Learning,security,SecOps,SOC,cyber,Python Developer,Java Developer,Platform Engineer,Data Engineer,Cloud Engineer",
+   "exclude": "Senior,Sr.,Sr ,Staff,Lead,Principal,Manager,Director,Architect,Head,VP,AVP,Vice President,Intern,Internship,Sales,Account,Recruiter,Marketing,III,IV,Officer,Designer,Technician,Engineer 2,Engineer II,SDE 2,SDE II,Developer 2,Developer II",
+   "locations": [
+    "Remote",
+    "Germany",
+    "Netherlands",
+    "Ireland",
+    "United Kingdom",
+    "Singapore",
+    "United Arab Emirates",
+    "Japan"
+   ]
+  }
+ }
+}

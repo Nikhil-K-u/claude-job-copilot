@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Wrapper to launch Claude Code under the Supervisor Local Running LLM.
+# Auto-fills ID/pass from .env when an authentication or login prompt is encountered,
+# and automatically resumes Claude's work.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHON_BIN="$(which python3 || echo "/usr/bin/python3")"
+
+exec "$PYTHON_BIN" "$SCRIPT_DIR/supervisor.py" run "$@"
+

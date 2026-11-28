@@ -1,0 +1,134 @@
+%-------------------------------------------
+% Resume in LaTeX - ONE-PAGE BASE: DEVELOPER / BACKEND (v2, rebuilt 2026-11-26)
+% Author : Jane Doe (example)
+% Per-job CVs (cv/main_<company>_<role>.tex) start from this base plus bullets from cv/bullet_bank.md, and must stay 1 page.
+% Previous version archived in documents/cv/archive_2026-11-26/.
+% Compile: cd cv && rm -f main_onepage.pdf && mkdir -p build && pdflatex -interaction=nonstopmode -output-directory=build main_onepage.tex && mv build/main_onepage.pdf ./
+%-------------------------------------------
+\documentclass[letterpaper,11pt]{article}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+\pdfgentounicode=1
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+
+\newcommand{\resumeRole}[2]{
+  \vspace{1pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textit{\small #1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Jane Doe} \\ \vspace{1pt}
+    Springfield, Country $|$ Open to relocation \\ \vspace{1pt}
+    \small jane.doe@example.com $|$
+    +00 0000000000 $|$
+    \href{https://www.linkedin.com/in/janedoe}{\underline{linkedin.com/in/janedoe}} $|$
+    \href{https://github.com/janedoe}{\underline{github.com/janedoe}}
+\end{center}
+
+%-----------SUMMARY-----------
+\section{Summary}
+\small{Backend software engineer (Java, Spring Boot, Python) with 2 years at Acme Software, a B2B SaaS company. Rebuilt a slow nightly batch job into a multithreaded, cached pipeline and owned a customer-facing service on AWS end to end. Builds daily with Claude Code.}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Java, Python, SQL, TypeScript, Bash} \\
+     \textbf{Backend}{: Spring Boot, Microservices, REST APIs, FastAPI, Multithreading \& Concurrency, Caching} \\
+     \textbf{Cloud \& Data}{: AWS (EC2, S3, SNS), PostgreSQL, MongoDB} \\
+     \textbf{Tools \& Practices}{: Git, Linux, CI/CD, Agile/Scrum, Claude Code, LangChain, RAG}
+    }}
+ \end{itemize}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Acme Software -- B2B SaaS}{Springfield, Country}
+      {Software Engineer}{Jan 2025 -- Present}
+    \resumeItemListStart
+      \resumeItem{\textbf{Concurrent ingestion:} Rewrote a single-threaded import job as a multithreaded Java pipeline, raising throughput \textbf{60\%} and removing duplicate processing.}
+      \resumeItem{\textbf{Caching:} Added an LRU cache in front of a partner API, removing \textbf{200,000+ redundant calls} per run and cutting runtime from \textbf{8 hours to 20 minutes}.}
+      \resumeItem{\textbf{Database performance:} Profiled slow queries and added indexes, keeping API responses \textbf{under one second}.}
+    \resumeItemListEnd
+    \resumeRole{Software Engineer Intern}{Jan 2024 -- Dec 2024}
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{RAG Q\&A Assistant} (Personal) $|$ \emph{Python, LangChain, vector DB}}{2025}
+          \resumeItemListStart
+            \resumeItem{Built a retrieval-augmented chatbot over product docs with source citations and an evaluation set.}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------CERTIFICATIONS-----------
+\section{Certifications}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{Example Cloud Certification}}{2025}
+  \resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{B.Sc. in Computer Science} -- Example University}{2020 -- 2024}
+  \resumeSubHeadingListEnd
+
+\end{document}

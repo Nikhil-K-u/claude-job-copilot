@@ -1,0 +1,136 @@
+%-------------------------------------------
+% One-page resume template (Jake's Resume style)
+% Registered via /add-template as `jake-one-page`
+% Compile with pdflatex (\pdfgentounicode is pdflatex-only)
+%-------------------------------------------
+\documentclass[letterpaper,11pt]{article}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+\pdfgentounicode=1
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape [YOUR_NAME]} \\ \vspace{1pt}
+    [YOUR_CITY], [YOUR_STATE], [YOUR_COUNTRY] \\ \vspace{1pt}
+    \small \href{mailto:[YOUR_EMAIL]}{\underline{[YOUR_EMAIL]}} $|$
+    [YOUR_PHONE] $|$
+    \href{[YOUR_LINKEDIN_URL]}{\underline{[YOUR_LINKEDIN_DISPLAY]}} $|$
+    \href{[YOUR_GITHUB_URL]}{\underline{[YOUR_GITHUB_DISPLAY]}} $|$
+    \href{[YOUR_PORTFOLIO_URL]}{\underline{[YOUR_PORTFOLIO_DISPLAY]}}
+\end{center}
+
+%-----------SUMMARY (optional, 2-3 lines, tailored per role)-----------
+\section{Summary}
+\small{[PROFILE_STATEMENT]}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: [LANGUAGES]} \\
+     \textbf{Databases}{: [DATABASES]} \\
+     \textbf{Cloud \& Tools}{: [CLOUD_AND_TOOLS]} \\
+     \textbf{Libraries/Frameworks}{: [FRAMEWORKS]} \\
+     \textbf{Other}{: [OTHER_SKILLS]}
+    }}
+ \end{itemize}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {[COMPANY]}{[CITY, COUNTRY]}
+      {[JOB_TITLE]}{[Mon YYYY] - Present}
+    \resumeItemListStart
+      \resumeItem{\textbf{[Theme]:} [Achievement with a number, e.g. 40\% faster batch runs].}
+      \resumeItem{\textbf{[Theme]:} [Achievement].}
+      \resumeItem{\textbf{[Theme]:} [Achievement].}
+    \resumeItemListEnd
+
+    \resumeSubheading
+      {[COMPANY]}{[CITY, COUNTRY]}
+      {[JOB_TITLE]}{[Mon YYYY] - [Mon YYYY]}
+    \resumeItemListStart
+      \resumeItem{\textbf{[Theme]:} [Achievement].}
+      \resumeItem{\textbf{[Theme]:} [Achievement].}
+    \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Key Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{[PROJECT_NAME]} $|$ \emph{[TECH_STACK]}}{}
+          \resumeItemListStart
+            \resumeItem{\textbf{[Theme]:} [What you built and the outcome].}
+            \resumeItem{\textbf{[Theme]:} [What you built and the outcome].}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------CERTIFICATIONS-----------
+\section{Certifications}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{[CERTIFICATION_NAME]}}{}
+  \resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {[INSTITUTION]}{[CITY, COUNTRY]}
+      {[DEGREE] ([GRADE])}{[YYYY] - [YYYY]}
+  \resumeSubHeadingListEnd
+
+\end{document}

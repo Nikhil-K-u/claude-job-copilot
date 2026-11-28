@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Page Digest Bridge",
+  "version": "1.1",
+  "description": "Carries a page's fields and text to the local page_digest server (127.0.0.1:8765) when asked. Inert until a page dispatches 'pd-install'.",
+  "permissions": ["scripting"],
+  "host_permissions": ["http://127.0.0.1:8765/*", "https://*/*", "http://*/*"],
+  "background": { "service_worker": "sw.js" },
+  "content_scripts": [
+    { "matches": ["https://*/*", "http://*/*"], "js": ["bridge.js"], "run_at": "document_start" }
+  ]
+}

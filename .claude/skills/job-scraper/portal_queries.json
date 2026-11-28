@@ -1,0 +1,113 @@
+{
+  "_comment": "Standard /scrape portal searches, run by tools/run_portals.py. Edit queries here, not in a hand-typed shell loop. pages = how many result pages to read per query (2026-10-05: one page per query read only 1-5% of freehire's matches and 10 LinkedIn results, which is how Atlassian's Software Engineer REQ-2026-3288 was missed). Broad generic titles (Software Engineer, Backend Engineer) are on purpose: generic titles hide entry-level roles; the title filter and experience gate do the narrowing.",
+  "jobage_days": 7,
+  "portals": {
+    "linkedin-search": {
+      "page_size": 10,
+      "pages": 3,
+      "location": "India",
+      "queries": [
+        "Software Engineer",
+        "Software Engineer I",
+        "Associate Software Engineer",
+        "SDE 1",
+        "Backend Engineer",
+        "Java Developer",
+        "Python Developer",
+        "AI Engineer",
+        "GenAI Engineer",
+        "LLM Engineer",
+        "AI Security Engineer",
+        "Security Automation Engineer",
+        "Security Engineer",
+        "SOC Analyst",
+        "Cloud Security Engineer",
+        "Application Security Engineer",
+        "Graduate Software Engineer",
+        "Early Career Software Engineer",
+        "Fresher Software Engineer",
+        "Junior Software Engineer",
+        "Entry Level Software Engineer",
+        "New Grad Software Engineer",
+        "Trainee Software Engineer",
+        "Junior Python Developer",
+        "Junior Java Developer",
+        "Associate Engineer"
+      ],
+      "_early_career_note": "Entry-level keyword queries (added 2026-10-06 at the user's request). LinkedIn's guest endpoint ignores the f_E experience filter (tested 2026-10-06: identical results), so early-career intent has to come from keywords."
+    },
+    "freehire-search": {
+      "page_size": 100,
+      "pages": 25,
+      "country": "IN",
+      "_note": "Read every page (about 1.6 s per 100 results). Don't narrow with --category: unclassified postings (category null, e.g. Atlassian REQ-2026-3288) drop out.",
+      "searches": [
+        {
+          "query": "software engineer"
+        },
+        {
+          "query": "AI engineer"
+        },
+        {
+          "query": "security engineer"
+        },
+        {
+          "query": "SOC analyst"
+        },
+        {
+          "query": "backend engineer"
+        },
+        {
+          "query": "developer"
+        },
+        {
+          "query": "fresher"
+        },
+        {
+          "query": "graduate engineer"
+        },
+        {
+          "query": "junior developer"
+        },
+        {
+          "query": "entry level"
+        }
+      ]
+    },
+    "instahyre-search": {
+      "page_size": 35,
+      "pages": 2,
+      "years": 1,
+      "queries": [
+        "java",
+        "langchain",
+        "genai",
+        "soc analyst",
+        "application security",
+        "siem",
+        "python",
+        "fresher",
+        "junior developer",
+        "graduate"
+      ]
+    },
+    "weekday-search": {
+      "page_size": 20,
+      "pages": 2,
+      "queries": [
+        "software engineer",
+        "backend engineer",
+        "ai engineer",
+        "security engineer",
+        "junior engineer",
+        "graduate engineer",
+        "new grad"
+      ]
+    },
+    "ats-search": {
+      "query": "security,SecOps,SOC,SIEM,cyber,AI,LLM,GenAI,ML,software engineer,software developer,backend,SDE,associate software,associate engineer,graduate engineer,engineer I,early career,new grad,university graduate,campus,graduate trainee,trainee engineer,junior,fresher,entry level,Python Developer,Java Developer,Java Software,Quantitative Developer,Quant Developer,Machine Learning,Data Scientist,Site Reliability,Reliability Engineer,Platform Engineer,Data Engineer,Cloud Engineer,DevOps,Information Security",
+      "exclude": "Senior,Sr.,Sr ,Staff,Lead,Principal,Manager,Director,Architect,Head,VP,AVP,Vice President,Intern,Internship,Sales,Account,Recruiter,Marketing,III,IV,Officer,Designer,Technician,Engineer 2,Engineer II,SDE 2,SDE II,Developer 2,Developer II",
+      "location": "India"
+    }
+  }
+}
