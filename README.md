@@ -1,71 +1,88 @@
 <p align="center">
-  <img src="assets/mascot/pip_flight_loop.gif" alt="Pip, the courier bird" width="200">
+  <img src="assets/mascot/pip_flight_loop.gif" alt="Pip, the courier bird" width="180">
 </p>
 
-# Claude Job Copilot
-
-*The job search that runs on your machine.*
-
-> Extended fork of [MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search) (MIT). Additions include India job portals (LinkedIn top-applicant, Instahyre, Weekday, Freehire, ATS search), a Gemini-backed page digest and form autofill, URL vetting before browsing, Easy Apply and portal-apply subagents, a local-LLM supervisor, and LinkedIn referral outreach. All personal data has been removed; run `/setup` to add your own profile.
-
-An AI-powered job application framework built on [Claude Code](https://claude.com/claude-code). Fork it, fill in your profile, and let Claude evaluate job postings, tailor your CV, write cover letters, and prepare you for interviews.
-
-> Note: This is an independent open-source project and is not affiliated with, endorsed by, sponsored by, or maintained by Anthropic. Anthropic and Claude Code are referenced only to describe the toolchain this workflow uses.
->
-> This project has **no affiliated cryptocurrency, token, or paid sponsorship program**. Anything claiming otherwise is unauthorized and should be treated as a scam. The only ways to support the project are the Ko-fi link below and contributing on GitHub.
-
-## Does it actually work?
-
-I'm a geophysicist by training. When my position was cut in late 2025, I built this framework to run my own job search - the same `/scrape`, `/apply`, and `/interview` workflow in this repo, used weekly, on my own career. I was upfront about it with every employer I spoke to, and instead of counting against me, it usually sparked a genuine technical conversation.
-
-Sixty-nine tailored applications, twenty first interviews, and one signed contract later, I started as an AI engineer in June 2026. People kept asking whether this actually works. It got me hired. Now it's yours.
-
-*The longer version, including the full application funnel, is on [LinkedIn](https://www.linkedin.com/in/mads-lorentzen/).*
+<h1 align="center">Claude Job Copilot</h1>
 
 <p align="center">
-  <i>Did this save you a Sunday of cover-letter writing? Consider a coffee.<br>
-  Did it land you the job? Maybe two.</i> ☕
+  <i>An AI job-search copilot that runs on your own machine: it finds jobs, tailors your CV, fills applications and follows up.</i>
 </p>
 
 <p align="center">
-  <a href="https://ko-fi.com/madslorentzen">
-    <img src="https://storage.ko-fi.com/cdn/kofi3.png?v=6" alt="Buy me a coffee at ko-fi.com" height="40">
-  </a>
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg">
+  <img alt="Built on Claude Code" src="https://img.shields.io/badge/built%20on-Claude%20Code-d97757">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3776ab">
+  <img alt="Bun" src="https://img.shields.io/badge/runtime-Bun-black">
 </p>
 
-## What this is
+Claude Job Copilot turns [Claude Code](https://claude.com/claude-code) into a complete job-application assistant. It extends [**ai-job-search** by Mads Lorentzen](https://github.com/MadsLorentzen/ai-job-search) (the fit evaluation, drafter-reviewer `/apply` pipeline and LaTeX verification loop all come from there) and adds what a high-volume search in **India and abroad** needs: Indian job portals, direct employer career-board search, a Gemini-backed page reader and form autofill, browser apply agents, URL safety checks, Gmail status sync and LinkedIn referral outreach.
 
-A structured workflow that turns Claude Code into a full-stack job application assistant. The core workflow (self-profiling, fit evaluation, and the drafter-reviewer application pipeline) is **language- and country-agnostic**. The job portal search skills are built for the Danish market (Jobindex, Jobnet, Akademikernes Jobbank, etc.), but the pattern is designed to be swapped for your local job boards.
+> **Independent project.** It is not affiliated with or endorsed by Anthropic, Google or any job portal. No personal data ships with this repo: run `/setup` to add your own profile.
+
+---
+
+## Contents
+
+- [What it does](#what-it-does)
+- [The pipeline](#the-pipeline)
+- [What this fork adds](#what-this-fork-adds)
+- [Prerequisites](#prerequisites)
+- [Quick start](#quick-start)
+- [Commands](#commands)
+- [Repo layout](#repo-layout)
+- [Safety and honesty rules](#safety-and-honesty-rules)
+- [Customizing](#customizing)
+- [Tips](#tips)
+- [Credits](#credits)
+- [License](#license)
+
+## What it does
+
+| Stage | What happens |
+|-------|--------------|
+| **Profile** | `/setup` builds your profile from your CV, LinkedIn export, or a short interview. |
+| **Find** | `/scrape` searches LinkedIn, Instahyre, Weekday, Freehire, employer ATS boards (Greenhouse, Lever, Ashby, Workday, …) and job-alert emails at the same time, then removes duplicates and filters by real experience requirements. |
+| **Rank** | `/rank` scores every new posting against your fit rubric and gives you a ranked shortlist with the strengths and gaps for each job. |
+| **Tailor** | `/apply` evaluates fit, drafts a 1-page CV and a cover letter in LaTeX, has a second agent review them, then compiles and checks the PDFs and the ATS text layer. |
+| **Submit** | The `easy-apply` and `portal-apply` subagents fill and submit forms in Chrome, using one autofill call built from your profile facts. |
+| **Follow up** | `/gmail-sync` reads replies, `/outreach` sends referral connection requests, `/outcome` records results, and `/interview` builds a prep pack. |
+
+## The pipeline
 
 ```
-/setup          /scrape              /apply <url>
-  |                |                     |
-  v                v                     v
-Fill in        Search job           Evaluate fit
-your profile   portals              Score & recommend
-  |                |                     |
-  v                v                     v
-Profile        Present matches      Draft CV + Cover Letter
-files ready    with fit ratings     (LaTeX, tailored)
-                   |                     |
-                   v                     v
-               Pick a match         Reviewer agent critiques
-               -> /apply            -> Revise -> Final output
+ /setup ──► /scrape ──────────► /rank ─────────► /apply <url> ─────────► submit
+ profile    LinkedIn, Instahyre,  fit score,       fit check, CV + cover,  easy-apply /
+            Weekday, Freehire,    strengths and    reviewer agent,         portal-apply
+            ATS boards, email     gaps per job     PDF + ATS checks        subagents
+            alerts                                                            │
+                                                                              ▼
+              /interview ◄── /outcome ◄── /gmail-sync ◄── /outreach (referrals)
 ```
 
-The framework encodes career guidance best practices, including structured evaluation criteria, forward-looking cover letter framing, and optional salary benchmarking.
+## What this fork adds
+
+On top of the upstream framework:
+
+- **India and global job sources**: `instahyre-search`, `weekday-search`, and `ats-search`, which queries the public APIs of Greenhouse, Lever, Ashby, SmartRecruiters, Workday, iCIMS, Oracle Recruiting Cloud, Eightfold and amazon.jobs across 140+ tracked employers with matching for Indian cities. It also reads LinkedIn job-alert and top-applicant lists, and pulls postings out of Naukri, LinkedIn and Indeed alert emails (`tools/parse_job_alerts.py`).
+- **Batch scrape pipeline**: `run_portals.py` runs the portals in parallel, `pool_jobs.py` removes duplicates and cross-listings, and `enrich_jobs.py` reads each posting's body to find the experience it really asks for, because titles often don't match. `auto_pipeline.sh` runs scrape and rank end to end without supervision.
+- **Gemini-first reading** (`tools/gemini_client.py`, `gemini_tasks.py`): bulk fit-rating, posting parsing and form answers go to your own Gemini key, with quota tracking across several keys and an automatic fallback to `claude -p`. Claude reviews compact results instead of reading raw pages.
+- **Page Digest Bridge** (`tools/page_digest/`): a small Chrome extension and local server that turn a web page into a compact JSON digest and fill a whole application form in one `__autofill` call.
+- **URL vetting** (`vet_url.py`): every link is classified `safe` / `caution` / `block` before it is opened in your browser.
+- **Apply agents**: `easy-apply` (LinkedIn Easy Apply), `portal-apply` (any external ATS) and `apply_preflight.py`, which drops closed or already-applied jobs before any browser work starts.
+- **Local supervisor** (`tools/supervisor/`): a local LLM running on [Ollama](https://ollama.com) that handles ATS login walls. Passwords stay on localhost and are never sent to a cloud model.
+- **Response loop**: `/outreach` sends referral connection requests within LinkedIn's limits, `action_items.py` lists everything waiting on you, and an optional daily Naukri profile refresh is included (`tools/naukri_update/`).
+- **One-page CV system**: a 1-page base CV, per-role tracks (backend, security, AI) and a bullet bank, so each tailored CV stays exactly one page.
+- **Context savers**: subagents keep browser work out of the main session, and `claude_lean.sh` launches Claude Code through an optional compression proxy.
 
 ## Prerequisites
 
-- [Claude Code](https://claude.com/claude-code) (CLI). Claude Code has no free tier: you need a Claude Pro/Max/Team subscription or Anthropic API credits (pay-per-token, usually cheaper for occasional use). Using a different agent tool (Codex, Antigravity, Gemini CLI)? Start at [`AGENTS.md`](AGENTS.md) - the portal search skills work there out of the box, and [community forks](https://github.com/MadsLorentzen/ai-job-search/discussions/78) adapt the full workflow.
-- Python 3.10+
-- [Bun](https://bun.sh) (for job search CLI tools)
-- LaTeX distribution with `lualatex` and `xelatex`: [TeX Live](https://tug.org/texlive/), [MacTeX](https://tug.org/mactex/), [TinyTeX](https://yihui.org/tinytex/), or [MiKTeX](https://miktex.org/). The CV compiles with `lualatex` (pdflatex often fails on modern MiKTeX installs with `fontawesome5` font-expansion errors); the cover letter compiles with `xelatex` because `cover.cls` requires `fontspec`. If using a minimal TeX install such as TinyTeX or BasicTeX, install the extra packages listed in [SETUP.md](SETUP.md#minimal-tex-install-tinytexbasictex).
-- Optional: `pip install pypdf` for `/apply`'s ATS parseability check (BSD; no Poppler required). Poppler `pdftotext` remains a fallback (macOS: `brew install poppler`, Debian/Ubuntu: `apt install poppler-utils`, Windows: `choco install poppler`). If both are missing, the check degrades to a visual keyword review.
+- **[Claude Code](https://claude.com/claude-code)**: a Claude Pro, Max or Team plan, or Anthropic API credits.
+- **Python 3.10+** and **[Bun](https://bun.sh)** (for the portal CLIs).
+- **LaTeX** with `lualatex` and `xelatex` ([MacTeX](https://tug.org/mactex/), [TeX Live](https://tug.org/texlive/), [MiKTeX](https://miktex.org/) or [TinyTeX](https://yihui.org/tinytex/)). Minimal installs need the extra packages listed in [SETUP.md](SETUP.md#minimal-tex-install-tinytexbasictex).
+- **Recommended**: a [Gemini API key](https://aistudio.google.com/apikey) (the free tier works), Google Chrome with the [Claude in Chrome](https://claude.com/chrome) extension for browser applying, and `pip install pypdf` for the ATS text check.
+- **Optional**: [Ollama](https://ollama.com) for the login supervisor, plus the Gmail and Notion connectors in Claude for `/gmail-sync` and `/notion-sync`.
 
 ## Quick start
-
-> 🎥 **Prefer to see it in action first?** [The Next New Thing did a hands-on walkthrough](https://www.youtube.com/watch?v=HoVxjMNFYv4) of how the workflow is actually used, from setup to a finished application (recorded August 2026 - commands may have evolved since).
 
 ### 1. Fork and clone
 
@@ -75,304 +92,124 @@ cd claude-job-copilot
 ```
 
 > [!IMPORTANT]
-> **A fork of this repo is always public** — GitHub does not allow private forks of
-> public repositories — and `/setup` (step 3 below) writes your personal data (name,
-> contact details, employment history, salary expectations) into **tracked** files.
-> If this copy is for your own job search rather than for contributing changes back,
-> use a **private repository** with this repo as `upstream` instead — the two-minute
-> recipe is in [SETUP.md section 8](SETUP.md#8-keeping-your-copy-safe),
-> and every update workflow works identically. Fork only to contribute.
+> **A fork of a public repo is always public**, and `/setup` writes your personal data (contact details, work history, salary expectations) into tracked files. Fork only if you want to contribute changes back. For your own job search, use a **private repository** with this repo as `upstream`: the two-minute recipe is in [SETUP.md section 8](SETUP.md#8-keeping-your-copy-safe).
 
-### 2. Install job search tools
-
-PowerShell:
-
-```powershell
-$tools = @("jobbank-search", "jobdanmark-search", "jobindex-search", "jobnet-search", "linkedin-search", "freehire-search")
-foreach ($tool in $tools) {
-  Push-Location ".agents/skills/$tool/cli"
-  bun install
-  Pop-Location
-}
-```
-
-Bash / zsh / Git Bash:
+### 2. Install the portal CLIs
 
 ```bash
-for tool in jobbank-search jobdanmark-search jobindex-search jobnet-search linkedin-search freehire-search; do
-  (cd .agents/skills/$tool/cli && bun install)
-done
+for d in .agents/skills/*-search; do (cd "$d/cli" && bun install); done
 ```
 
-For `linkedin-search` and `freehire-search` the install is optional: both have zero runtime dependencies and run with plain `bun`; `bun install` only pulls TypeScript dev types.
+### 3. Add your keys
 
-### 3. Set up your profile
+Put them in a `.env` file in the repo root (it is gitignored):
+
+```bash
+GEMINI_API_KEY=...          # optional, but makes reading and rating much cheaper
+# GEMINI_API_KEY_1=..., GEMINI_API_KEY_2=...   (several free-tier keys share the load)
+```
+
+### 4. Load the Page Digest Bridge
+
+Only needed for browser applying: open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and choose `tools/page_digest/extension`.
+
+### 5. Run it
 
 ```bash
 claude
-# Then inside Claude Code:
-/setup
+/setup                 # build your profile
+/scrape                # find jobs
+/rank                  # get a ranked shortlist
+/apply <job-url>       # tailor, verify and apply
 ```
 
-`/setup` offers three paths: read your `documents/` folder if you have one populated (CV PDF, LinkedIn export, diplomas, reference letters, past applications), import a single CV pasted in chat, or walk through an interview. It auto-detects what you have and asks. Documents-folder mode is idempotent and safe to re-run as you add more material; see `documents/README.md` for the layout.
+If a portal blocks fetching, paste the job description into `/apply` instead of the URL. The full walkthrough is in [SETUP.md](SETUP.md).
 
-### 4. Search for jobs
+## Commands
 
-```bash
-/scrape
-```
+| Command | Purpose |
+|---------|---------|
+| `/setup` | Build or update your profile from documents, a pasted CV, or an interview. `--section search` reconfigures only the search queries. |
+| `/scrape` | Search every enabled portal, remove duplicates against earlier runs, and present matches. |
+| `/rank` | Score scraped jobs against the fit rubric and return a ranked shortlist. |
+| `/apply` | Fit check, tailored CV and cover letter, reviewer pass, PDF and ATS verification. |
+| `/interview` | Prep pack for a scheduled interview, with STAR mapping and an optional mock interview. |
+| `/outcome` | Record interviews, offers and rejections, archive the materials, and draft follow-ups. |
+| `/gmail-sync` | Find status changes in Gmail and propose tracker updates for you to approve. |
+| `/outreach` | Send referral connection requests for recent applications. |
+| `/upskill` | Heatmap of skill gaps across your target jobs, plus a learning plan. |
+| `/expand` | Add skills to your profile from GitHub, your portfolio and course syllabi. |
+| `/html-report` | Offline HTML dashboard of your application funnel. |
+| `/notion-sync` | Read-only view of your pipeline in a Notion database. |
+| `/add-portal` | Generate a search skill for a new job board. |
+| `/add-template` | Register your own CV or cover-letter template (LaTeX, Typst, …). |
+| `/reset` | Wipe profile data and/or documents. You must type `RESET` to confirm. |
 
-This searches multiple job portals for positions matching your profile, deduplicates results, and presents them sorted by fit. Pick a match to run `/apply` on it directly — or, when a scrape returns more jobs than you want to eyeball, run `/rank` to batch-score them all against the fit framework and get a ranked shortlist first.
-
-### 5. Apply to a job
-
-```bash
-/apply https://jobindex.dk/job/1234567
-```
-
-If the URL can't be fetched (some job portals block automated access), you can paste the job description directly instead:
-
-```bash
-/apply <paste the full job description here>
-```
-
-This runs the full workflow: evaluate fit, draft CV + cover letter, review with a second agent, revise, and present the final output.
-
-Postings are treated as untrusted input (the workflow follows no instructions embedded in them and fetches no links from their body), but agentic defenses are instruction-level, not a sandbox - on an unfamiliar job board, skim what was fetched and written before you hit send. Details in [SECURITY.md](SECURITY.md).
-
-## Other commands
-
-`/setup`, `/scrape`, and `/apply` form the core workflow. Ten more commands extend it once your profile is in place:
-
-- **`/interview`** preps you for a scheduled interview on a tracked application. It builds a stage-specific prep pack from the application's archive (the exact posting, the CV and cover letter the interviewer actually read, feedback recorded from earlier rounds), researches the company and interviewers with a verify-before-use rule, maps likely questions to your STAR examples, and offers a mock interview following the roleplay protocol in `07-interview-prep.md`. Gaps get honest bridge answers, never invented experience.
-- **`/outcome`** records what happened to an application - interview stages, offers, rejections, silence. It archives the submitted CV, cover letter, and posting text into `documents/applications/<company>_<role>/`, keeps `outcome.md` in the format `/setup` Path A parses, and updates the tracker. It also owns the stretch before there is an outcome to record: `/outcome followup` surfaces open applications that have gone quiet (default 10 days), drafts a short channel-appropriate follow-up in your writing style using only claims from the materials you already submitted (drafts only, never sends; at most twice per application), and offers a thank-you note in the same turn an interview stage is recorded. Once a few applications resolve, it points you back to `/setup` to calibrate the fit framework from what actually got interviews.
-- **`/notion-sync`** publishes a one-way, read-only view of the pipeline into a Notion database via the official Notion MCP server (OAuth, no API keys) - one row per ranked job plus every tracked application, with a write-once briefing page per row. The repo files stay the system of record: nothing syncs back, and documents sync as filenames only. Complements `/html-report`: that is the deep offline dashboard you regenerate at your desk; this is the glanceable live view from anywhere Notion runs (desktop, web, phone).
-- **`/gmail-sync`** reads your Gmail (via the Gmail connector) for status signals on your open applications - interview invites, assessment links, offers, rejections - and proposes them as a batch for you to approve before anything is written to the tracker or `outcome.md`, citing the source email on every proposed change. Offers stop short of proposing `hired`/`offer_declined` since that's your call; conflicting or unmatched signals get flagged for a manual `/outcome` pass instead of guessed.
-- **`/rank`** bridges `/scrape` and `/apply`: it batch-scores all newly scraped postings against the fit framework (parallel agents fetch each posting and score the five evaluation dimensions) and returns a ranked shortlist with honest per-job strengths and gaps. Deal-breakers veto, deadlines get urgency flags, dead postings get marked expired. Pick a number and it hands off to the full `/apply` workflow.
-- **`/expand`** enriches your profile by scanning public sources you've already linked in it (GitHub repos, portfolio site, Kaggle, Google Scholar) and looking up syllabi for named courses and certifications. Discovered competencies are added to your profile with a source tag. Useful right after `/setup` to surface skills that documents alone don't make explicit.
-- **`/upskill`** analyzes the gap between your profile, your tracked job postings, and your ranked-but-untracked postings (`/rank`'s recorded gaps in `seen_jobs.json`) — or a single posting via `/upskill <URL>`. Produces a prioritized heatmap of skill gaps and a learning plan with web-searched study resources and time estimates. Useful for career planning between applications.
-- **`/html-report`** generates a self-contained HTML dashboard from `job_search_tracker.csv` and the application archives — stat cards, status/sector/channel/funnel charts (inline SVG, no external dependencies), and a filterable applications table. Opens directly in a browser, fully offline. Re-run it any time after `/apply` or `/outcome` adds new entries.
-- **`/add-template`** registers your own CV or cover letter template (LaTeX, Typst, or another toolchain) in place of the stock ones. It captures the template's instructions (source extension, compile command, fonts, style rules, page limit), runs a mandatory test compile, and wires the template into `/apply`. See [Custom templates](#custom-templates) below.
-- **`/add-portal`** generates a job-portal search skill for a job board in your market. It investigates the portal (search URL pattern, result structure, access rules), scaffolds the CLI skill from the same structure as the shipped ones, and test-runs a live query before registering. See [Job search tools](#job-search-tools) below.
-
-`/reset` is also available, see [Starting over](#starting-over) below.
-
-## File structure
+## Repo layout
 
 ```
-ai-job-search/
-├── CLAUDE.md                          # Main candidate profile + workflow rules
-├── .claude/
-│   ├── commands/
-│   │   ├── apply.md                   # /apply workflow (drafter-reviewer)
-│   │   ├── setup.md                   # /setup onboarding (documents folder, CV import, or interview)
-│   │   ├── expand.md                  # /expand competency enrichment from documents and online presence
-│   │   ├── add-template.md            # /add-template register custom templates (LaTeX, Typst, ...)
-│   │   ├── add-portal.md              # /add-portal generate a job-portal search skill for your market
-│   │   ├── rank.md                    # /rank triage scraped jobs into a ranked shortlist
-│   │   ├── outcome.md                 # /outcome record application results, archive materials
-│   │   ├── gmail-sync.md              # /gmail-sync auto-detect application status from Gmail
-│   │   ├── interview.md               # /interview stage-specific prep pack + mock interview
-│   │   ├── html-report.md             # /html-report generate application tracker dashboard
-│   │   ├── notion-sync.md             # /notion-sync one-way pipeline view in a Notion database
-│   │   └── reset.md                   # /reset wipe profile data or documents folder
-│   ├── skills/
-│   │   ├── job-application-assistant/  # Core application skill
-│   │   │   ├── SKILL.md               # Skill definition
-│   │   │   ├── 01-candidate-profile.md # Your education, experience, skills
-│   │   │   ├── 02-behavioral-profile.md# PI/DISC/personality assessment
-│   │   │   ├── 03-writing-style.md    # Tone, structure, do's and don'ts
-│   │   │   ├── 04-job-evaluation.md   # Scoring framework for job fit
-│   │   │   ├── 05-cv-templates.md     # LaTeX CV structure + tailoring rules
-│   │   │   ├── 06-cover-letter-templates.md # LaTeX cover letter templates
-│   │   │   └── 07-interview-prep.md   # STAR examples + interview framework
-│   │   ├── job-scraper/               # Job search orchestration
-│   │   └── upskill/                   # /upskill skill gap analysis and learning plan
-│   └── settings.json                  # Claude Code permissions (shared, scoped)
-├── .agents/skills/                    # Job portal CLI tools
-│   ├── jobbank-search/                # Akademikernes Jobbank (Denmark)
-│   ├── jobdanmark-search/             # Jobdanmark.dk (Denmark)
-│   ├── jobindex-search/               # Jobindex.dk (Denmark)
-│   ├── jobnet-search/                 # Jobnet.dk (Denmark, government portal)
-│   ├── linkedin-search/               # LinkedIn public job listings (country-agnostic)
-│   └── freehire-search/               # freehire.me tech job aggregator (multi-market, REST API)
-├── cv/
-│   └── main_example.tex               # moderncv LaTeX template
-├── cover_letters/
-│   ├── cover.cls                      # Custom cover letter LaTeX class
-│   ├── cover_example.tex              # Example cover letter (structural reference + CI smoke test)
-│   └── OpenFonts/                     # Lato + Raleway fonts
-├── templates/                         # Custom templates registered via /add-template
-│   └── README.md                      # Folder layout instructions
-├── documents/                         # Career source materials for /setup Path A and /expand
-│   ├── README.md                      # Folder layout instructions
-│   ├── cv/                            # Master CV (PDF or .tex)
-│   ├── linkedin/                      # LinkedIn profile export (PDF)
-│   ├── diplomas/                      # Degree certificates and transcripts
-│   ├── references/                    # Reference letters
-│   └── applications/                  # Past application records (<company>_<role>/)
-├── salary_lookup.py                   # Salary benchmarking tool (BYO data)
-├── tools/
-│   ├── convert_salary_excel.py        # Convert salary Excel to JSON
-│   ├── lint_skills.py                 # CI lint for skills, commands, settings.json
-│   ├── robots_check.py                # Gate the browser-header retry against robots.txt
-│   ├── security_guards.py             # CI guards: permission allowlist, gitignore rules, manifests
-│   ├── verify_layout.py               # Measure a compiled PDF's page layout (holes, orphans, footer collisions)
-│   ├── verify_pdf.py                  # Verify a compiled PDF's page count and extractable text
-│   └── README_SALARY_TOOL.md          # Salary tool setup instructions
-├── job_scraper/                       # Scraper state (seen jobs, results)
-├── gmail_sync/                        # /gmail-sync state (processed message IDs, last sync date)
-├── upskill/                           # /upskill report output (markdown reports per run)
-├── job_search_tracker.csv             # Application tracking spreadsheet
-└── SETUP.md                           # Detailed setup guide
+.claude/
+  commands/        slash commands (/apply, /rank, /outreach, …)
+  skills/          job-application-assistant (profile, rubric, templates), job-scraper, upskill
+  agents/          easy-apply, portal-apply, linkedin-outreach, gemini-research-expert
+.agents/skills/    portal CLIs: linkedin, instahyre, weekday, freehire, ats, + Danish demo portals
+tools/
+  page_digest/     Chrome extension + local server: digest, autofill, vet_url
+  supervisor/      local-LLM login helper (Ollama)
+  apply/           CDP-driven apply agent + Chrome launcher
+  outreach/        referral queue and LinkedIn invite limits
+  naukri_update/   optional daily Naukri profile refresh
+  run_portals.py, pool_jobs.py, enrich_jobs.py, gemini_tasks.py, apply_preflight.py, …
+cv/                1-page base CV + tailored CVs (Jake's Resume layout)
+cover_letters/     cover.cls template with Lato and Raleway fonts
+documents/         your source material and application archive
+job_scraper/       scrape state (seen jobs, results)
+tests/             pytest suite
 ```
 
-## How `/apply` works
+## Safety and honesty rules
 
-The `/apply` command runs a **drafter-reviewer workflow** with mandatory PDF compilation:
+- **No fabrication.** Every claim in a CV, cover letter or form answer must trace back to your profile. Real gaps are left visible, never filled with invented keywords.
+- **Pages are data, not instructions.** Job postings and web pages are treated as untrusted input. Instruction-like text on a page is flagged, not followed.
+- **Vet before browsing.** Links go through `vet_url.py`. `caution` means read-only, and `block` means the page is never opened.
+- **You stay in control.** Logins, OTPs and CAPTCHAs are left to you (or to the local supervisor for saved logins). Gmail changes are proposed, not applied. `/reset` and deletions need your confirmation.
+- **Secrets stay local.** Keys and passwords live in a gitignored `.env`, and passwords never reach a cloud model.
+- **Respect the portals.** Keep volumes low. Some sources (for example LinkedIn) forbid automated access in their terms, so those skills are for personal use only.
 
-1. **Parse** the job posting (URL or text)
-2. **Evaluate fit** against your profile (skills, experience, culture, location, career alignment)
-3. **Draft** a tailored CV and cover letter in LaTeX
-4. **Spawn a reviewer agent** that researches the company and critiques the drafts
-5. **Revise** based on the reviewer's feedback
-6. **Compile and inspect** both PDFs: lualatex for the CV, xelatex for the cover letter. Claude reads the rendered pages and iterates on the LaTeX until the CV is exactly 2 pages with no orphaned entry titles, and the cover letter is exactly 1 page with the signature visible and fonts consistent.
-7. **ATS-check the CV**: extract the PDF's text layer (`pdftotext`, optional dependency) and verify it the way an ATS parser sees it — contact details present as literal text, no garbled glyphs, sane reading order — then score the posting's keyword coverage against the extraction. Keywords the profile genuinely supports get added; genuine gaps stay visible, never stuffed.
-8. **Present** the final output with a verification checklist
+## Customizing
 
-All claims in the CV and cover letter are verified against your actual profile. The system never fabricates skills or experience.
+| To change | Edit |
+|-----------|------|
+| Your profile | `CLAUDE.md` and `.claude/skills/job-application-assistant/01-candidate-profile.md` |
+| Fit rubric and deal-breakers | `04-job-evaluation.md`, `tools/gemini_rubric.md` |
+| Search queries and locations | `.claude/skills/job-scraper/portal_queries.json` (`portal_queries_global.json` for abroad) |
+| Tracked employers | `ats-search discover <company>` |
+| CV and cover-letter style | `05-cv-templates.md`, `06-cover-letter-templates.md`, or `/add-template` |
+| A new job board | `/add-portal`, or copy a skill from [community-portals](https://github.com/ai-job-search-dev/community-portals) after reading its code |
 
-### What makes this workflow different
+Salary benchmarking works with any data you provide (see `tools/README_SALARY_TOOL.md`). Run the tests with `python -m pytest -q tests`.
 
-- **PDF verification loop.** Most LaTeX-resume templates produce "looks fine in the .tex" output that breaks in the PDF: job titles orphan to the next page, cover letters spill onto page 2, bullet fonts silently fall back to the body font. The `/apply` command compiles and visually inspects every PDF and applies targeted fixes (`\needspace`, `\enlargethispage`, font-matching wrappers for list items) until the layout is clean. This runs automatically on every application.
-- **ATS verification on the PDF text layer.** An ATS reads the PDF's embedded text, not the rendered page — and LaTeX can silently produce PDFs whose text extracts as garbage (icon glyphs where the email should be, interleaved lines from multi-column layouts). `/apply` extracts the compiled CV's text layer with `pdftotext` and verifies contact details, reading order, and the posting's keyword coverage against what a parser actually sees. Honesty rule enforced: a keyword the profile doesn't support is acknowledged as a gap, never stuffed in.
-- **Relevance-weighted CV cutting.** When a CV overflows 2 pages, the workflow does not cut mechanically from the "oldest" section. It scores each candidate line by (a) relevance to the target posting, (b) uniqueness in the document, and (c) whether the cover letter depends on it, and cuts the lowest-total-score line first. An older-role bullet that hits posting keywords survives ahead of a recent-role bullet that does not.
-- **Drafter-reviewer separation.** The drafter writes; a second Claude agent, spawned with a fresh context, researches the company and critiques the drafts. The drafter then revises. This catches missed keywords, weak framing, and generic language that a single pass often leaves in.
-- **Token-efficient reviewer dispatch.** The reviewer agent receives drafts inline rather than re-reading them, and the verification checklist runs once at the end of the workflow rather than being duplicated by both agents. Note: the new compile-and-inspect step in Step 5 spends some of those savings on PDF rendering and layout iteration — the workflow trades some end-to-end token cost for a real reduction in broken PDFs reaching the user.
+## Tips
 
-## Customization
+- **Profile depth beats everything.** Describe what you actually built, with tools and numbers. A thin profile gives you generic applications.
+- **Responses matter more than volume.** Cold applications alone rarely get interviews. Start each session with `/gmail-sync`, `tools/action_items.py` and `/outreach`.
+- **Batch, then clear.** Apply in batches through the subagents and run `/compact` every few applications to keep the session lean.
 
-### Which files to edit manually
+## Credits
 
-If you prefer editing files directly instead of using `/setup`:
+This project stands on other people's open-source work. Thank you to:
 
-| File | What to change |
-|------|---------------|
-| `CLAUDE.md` | Your full profile (name, education, experience, skills, goals) |
-| `01-candidate-profile.md` | Structured version of your CV data |
-| `02-behavioral-profile.md` | Your behavioral assessment or self-assessment |
-| `04-job-evaluation.md` | Skill match areas, career goals, motivation filters |
-| `05-cv-templates.md` | Profile statement templates for different role types |
-| `07-interview-prep.md` | Your STAR examples from actual experience |
-| `search-queries.md` | Job search queries for your skills and location |
+- **[Mads Lorentzen](https://github.com/MadsLorentzen)**, creator of [ai-job-search](https://github.com/MadsLorentzen/ai-job-search) (MIT). This fork is built on his framework: the profile skills, fit evaluation, drafter-reviewer `/apply` workflow, LaTeX and ATS verification, most slash commands, the `cover.cls` template and Pip the mascot.
+- **[Mikkel Krogsholm](https://github.com/mikkelkrogsholm)**, for the original job-search CLI skills ([skills repo](https://github.com/mikkelkrogsholm/skills)) that the portal CLIs follow.
+- **[Santiago Fernández (santifer)](https://github.com/santifer)**, for [career-ops](https://github.com/santifer/career-ops) (MIT). The ATS-board scanning strategy and provider logic in `ats-search` were ported from it.
+- **[navchandar](https://github.com/navchandar)**, for [Naukri](https://github.com/navchandar/Naukri) (GPL-3.0). `tools/naukri_update/` is adapted from it and keeps its GPL-3.0 license.
+- **[strelov1](https://github.com/strelov1)**, for [freehire](https://github.com/strelov1/freehire) (MIT), the open job aggregator behind `freehire-search`.
+- **[Jake Gutierrez](https://github.com/jakegut)**, for [Jake's Resume](https://github.com/jakegut/resume) (MIT), the layout of the one-page CV, which itself builds on [sb2nov/resume](https://github.com/sb2nov/resume).
+- **[Lato](https://fonts.google.com/specimen/Lato)** and **[Raleway](https://fonts.google.com/specimen/Raleway)**, used in the cover letter under the SIL Open Font License.
+- **[Anthropic](https://anthropic.com)** for [Claude Code](https://claude.com/claude-code), **Google** for the [Gemini API](https://ai.google.dev), and **[Ollama](https://ollama.com)** for local models.
 
-### Updating your search queries
-
-As your priorities evolve, you can reconfigure just the job search without re-running the full profile setup:
-
-```
-/setup --section search
-```
-
-This re-runs the search configuration interview: which roles to target, which skills to search for, which locations, and which portals. It also suggests role types you may not have considered based on your profile.
-
-### Custom templates
-
-The CV uses [moderncv](https://ctan.org/pkg/moderncv) (banking style). The cover letter uses a custom `cover.cls` with Lato/Raleway fonts. Both are LaTeX — the reference engine this repo ships and maintains.
-
-To use your own template instead — LaTeX, [Typst](https://typst.app/), or any other toolchain that compiles to PDF from the command line — run:
-
-```
-/add-template
-```
-
-Point it at your source file (a `.tex` file plus any `.cls`/`.sty` files or bundled fonts; a `.typ` file plus any local packages; or an equivalent for another toolchain). The command interviews you for the template's instructions — source extension, compile command, fonts and where they live, style rules to preserve, hard page limit — stores everything under `templates/`, runs a mandatory test compile, and activates the template so `/apply` drafts and compiles from it. Templates are stored with `[PLACEHOLDER]` tokens instead of personal data, so they're safe to commit and share.
-
-- `/add-template --list` shows registered templates
-- `/add-template --use <name>` switches between them
-- `/add-template --use default` reverts to the stock moderncv / cover.cls templates
-
-If you prefer doing it by hand, the manual route still works: update the guidance in `05-cv-templates.md` and `06-cover-letter-templates.md`.
-
-### Job search tools
-
-The four Danish CLI tools in `.agents/skills/` (Jobbank, Jobdanmark, Jobindex, Jobnet) demonstrate the pattern for building a job-portal integration for a specific market. If you're in a different country, run:
-
-```
-/add-portal
-```
-
-Give it your local job board's URL. The command investigates the portal (search-URL pattern, result-page structure, robots.txt/access rules), scaffolds a CLI skill with the same structure, commands, and output contract as the shipped ones, and test-runs a live query before registering anything. Auth-walled portals are declined, and portals with restrictive terms get a prominent personal-use-only warning in the generated skill. The generated skill is market-specific and lives in your fork; the generator itself is the universal part.
-
-Maintaining a fork adapted to your market or language? Add it to the [Community forks & adaptations](https://github.com/MadsLorentzen/ai-job-search/discussions/78) thread so others can find it.
-
-For **country-agnostic** starting points outside Denmark, the repo ships two portal skills alongside the Danish demos:
-
-- **`linkedin-search`** — built on LinkedIn's public, unauthenticated `jobs-guest` endpoints. Field-agnostic, **zero runtime dependencies** (runs with just `bun`), and takes the search location as an explicit flag, so it works for any market out of the box (`-l "Berlin, Germany"`, `-l "Mumbai, Maharashtra, India"`, `-l "Remote"`, …). Intended for **personal use only** — automated access is against LinkedIn's Terms of Service, so keep volume low. See `.agents/skills/linkedin-search/SKILL.md`.
-- **`freehire-search`** — queries the [freehire.me](https://freehire.me) aggregator's public REST API (JSON, no API key). Tech-focused (software, data, engineering, DevOps, remote), multi-market via facet flags (`--region`, `--country`, `--remote`), and **zero runtime dependencies**. Unlike the HTML-scraping Danish portals, results come back structured (skills, seniority, category). The backend is MIT-licensed and [self-hostable](https://github.com/strelov1/freehire) — point `FREEHIRE_API_URL` at your own instance if you prefer. See `.agents/skills/freehire-search/SKILL.md`.
-
-### Extending the framework: portals, templates, criteria - and borrowing from other forks
-
-Everything above adds up to an extension model, so here it is stated plainly. The framework has three extension points, and none of them require touching upstream:
-
-1. **Portal skills** - the module system for job boards. Every `*-search` skill is a self-contained folder under `.agents/skills/` with the same contract (a `search`/`detail` CLI, `--format json|table|plain` output, an `enabled:` flag in its `SKILL.md`, its own tests). `/scrape` auto-discovers any installed skill that follows the contract - nothing to register, nothing to wire up. `/add-portal` generates new ones; the [community portal index](https://github.com/MadsLorentzen/ai-job-search/discussions/78) catalogs the ones other forks have built.
-2. **Document templates** - `/add-template` registers any CV or cover-letter toolchain that compiles to PDF from the command line, LaTeX or otherwise.
-3. **Evaluation criteria** - deal-breakers and preferences in your profile are free-form, and the evaluation rubric scores against whatever you put there. "Strong parental-leave terms", "minimum salary X per my union's scale", "no on-call" - each is one profile line, no code, and it carries real weight in `/rank` and `/apply` fit evaluations. Language is the one deal-breaker type with dedicated, structured handling: `/setup` captures every language you work in and your level (asked directly, or inferred from your CV/LinkedIn export) into a `Languages` table, and the Language Gate (`04-job-evaluation.md`) hard-rejects a posting that requires a language you haven't declared at all, while flagging - not auto-rejecting - one that asks for a higher level than you declared in a language you do work in, so a borderline case (a strict "fluent" bar against your own B1/B2, say) gets your judgment instead of a silent drop.
-
-**Borrowing a portal skill from another fork** is the intended way to get a board that upstream doesn't ship: find it in the [portal index](https://github.com/MadsLorentzen/ai-job-search/discussions/78), open that fork, and copy the one folder into your own `.agents/skills/`. Before you run it:
-
-- **Read the code.** All of it - these CLIs run pre-approved on your machine (`.claude/settings.json` allowlists them) against your career data. Check that the only network calls go to the job board it claims to search, that `package.json` has no `dependencies` and no lifecycle scripts (`postinstall` etc.), and that nothing reads or writes outside its own folder.
-- **Run its tests offline** (`bun test` in the skill's `cli/` directory) - a well-built skill's tests pass with no network access.
-- Check the `enabled:` flag and the skill's own ToS notes.
-
-The copy step is manual on purpose. Your settings already allow installed portal skills to run without asking each time - so an installer that fetched them from third-party repos for you would skip the one check that matters: you, reading the code first. There isn't one, and that's a security decision rather than a missing feature.
-
-Market-specific *data sources* (a national salary database, local award-rate tables) follow the same pattern as portals: they belong in a market fork, shared via [#78](https://github.com/MadsLorentzen/ai-job-search/discussions/78), not upstream.
-
-### Salary benchmarking
-
-The salary tool works with any salary data you provide (union statistics, Glassdoor exports, personal research, etc.). See `tools/README_SALARY_TOOL.md` for the expected format and setup. If you don't have salary data, the salary step is simply skipped.
-
-### Starting over
-
-To wipe your profile data and start fresh:
-
-```
-/reset profile    # clears skill files, preserves framework rules
-/reset documents  # deletes files from documents/ folder
-/reset all        # both
-```
-
-`/reset` shows exactly what will be deleted and requires you to type `RESET` to confirm. Nothing is deleted until you do.
-
-### Staying up to date
-
-This fork does not ship upstream sync tooling. To pull improvements from the original framework, add it as a remote (`git remote add upstream https://github.com/MadsLorentzen/ai-job-search`) and cherry-pick what you need.
-
-## Tips for better results
-
-### Profile depth matters
-
-The single biggest factor in output quality is how much detail you put into your profile. A thin profile produces generic applications; a detailed one enables genuinely tailored results.
-
-- **Role descriptions:** Don't just list job titles. Describe what you actually did in each position: specific projects, tools used, responsibilities, and measurable achievements. The more material you provide, the more precisely the system can reframe your experience for different roles.
-- **Skills in context:** Instead of listing "Python" or "project management," describe how and where you applied them. "Built ML pipelines for customer churn prediction in Python using scikit-learn" gives the system far more to work with than "Python, machine learning."
-- **All onboarding paths work:** Whether you point `/setup` at your `documents/` folder, paste a single CV, or walk through the interview, the principle is the same: richer input produces sharper output.
-
-### Career path discovery
-
-The framework supports two distinct modes of job searching:
-
-- **Explicit targeting:** You know which roles or sectors you want. The system helps refine and prioritize based on fit.
-- **Latent opportunity discovery:** By analyzing your full history (not just job titles, but the actual work you did), the system can surface career paths you haven't considered. Transferable skills that map to unexpected industries, patterns in what you enjoyed or excelled at, or emerging roles that combine your domain expertise with new technology.
-
-To get the most from this, invest time during `/setup` in describing not just your experience, but what energized you, what drained you, and what you'd want more of. This context directly shapes how the system evaluates fit and which roles it surfaces during `/scrape`.
-
-## Acknowledgements
-
-- [Mikkel Krogholm](https://github.com/mikkelkrogsholm) ([skills repo](https://github.com/mikkelkrogsholm/skills)) for the job search CLI skills
-- Built with [Claude Code](https://claude.com/claude-code) by [Anthropic](https://anthropic.com)
+Maintained by **[Nikhil Kumar](https://github.com/Nikhil-K-u)**.
 
 ## License
 
-MIT
+[MIT](LICENSE), © 2026 Mads Lorentzen and © 2026 Nikhil Kumar. `tools/naukri_update/` is GPL-3.0 (see its own `LICENSE`).
