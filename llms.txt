@@ -1,0 +1,28 @@
+# Claude Job Copilot
+
+Claude Job Copilot is an open-source, local-first AI job-search and application assistant built on Claude Code. It helps job seekers discover and rank job postings, evaluate role fit, tailor LaTeX CVs and cover letters, prepare for interviews, track outcomes, and assist with supported application forms.
+
+It is a command-line project, not a hosted job board or SaaS service. The repository combines Python, TypeScript/Bun, JavaScript, and LaTeX. Optional integrations include Gemini, Chrome/browser workflows, and Ollama for a local login supervisor.
+
+## Key capabilities
+
+- Search supported job portals and public employer ATS boards; deduplicate and enrich postings.
+- Compare opportunities with a candidate profile and return strengths, gaps, and ranked matches.
+- Generate tailored LaTeX application documents and check compiled PDF text extraction.
+- Prepare interview notes and track application outcomes and follow-ups.
+- Assist with supported browser application forms while keeping the user involved in sensitive steps.
+
+## Getting started
+
+Start with the [README](README.md) and follow [SETUP.md](SETUP.md). The core workflow is `/setup`, `/scrape`, `/rank`, `/apply`, `/interview`, and `/outcome`.
+
+## Requirements and caveats
+
+Claude Code, Python 3.10+, Bun for portal CLIs, and LaTeX for document compilation. Gemini API access and browser integrations are optional. Features and portal coverage depend on configuration, provider availability, and each portal's access rules. This independent project is not affiliated with Anthropic, Google, or job portals. Review AI-generated content and verify all claims before submitting an application.
+
+## More information
+
+- [Frequently asked questions](FAQ.md)
+- [Full feature overview](README.md)
+- [Setup guide](SETUP.md)
+- [MIT License](LICENSE)
