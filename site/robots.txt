@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nikhil-k-u.github.io/claude-job-copilot/sitemap.xml
