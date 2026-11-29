@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Claude Job Copilot — Open-Source AI Job Search Assistant</title>
+  <meta name="description" content="An open-source, local-first AI job search assistant built on Claude Code. Find and rank jobs, tailor LaTeX CVs and cover letters, prepare for interviews, and manage applications.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://nikhil-k-u.github.io/claude-job-copilot/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Claude Job Copilot">
+  <meta property="og:title" content="Claude Job Copilot — Open-Source AI Job Search Assistant">
+  <meta property="og:description" content="Search and rank jobs, tailor CVs and cover letters, and manage your application workflow locally with Claude Code.">
+  <meta property="og:url" content="https://nikhil-k-u.github.io/claude-job-copilot/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Nikhil-K-u/claude-job-copilot/main/assets/mascot/pip_flight_loop.gif">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Claude Job Copilot — Open-Source AI Job Search Assistant">
+  <meta name="twitter:description" content="An open-source, local-first AI job-search and application assistant built on Claude Code.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/Nikhil-K-u/claude-job-copilot/main/assets/mascot/pip_flight_loop.gif">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Claude Job Copilot",
+    "description": "An open-source, local-first AI job-search assistant built on Claude Code. It helps users discover and rank job postings, assess role fit, tailor LaTeX CVs and cover letters, prepare for interviews, and assist with supported application forms.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Windows, macOS, Linux",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "license": "https://opensource.org/license/mit/",
+    "codeRepository": "https://github.com/Nikhil-K-u/claude-job-copilot",
+    "url": "https://nikhil-k-u.github.io/claude-job-copilot/",
+    "author": {
+      "@type": "Person",
+      "name": "Nikhil Kumar",
+      "url": "https://github.com/Nikhil-K-u"
+    },
+    "programmingLanguage": ["Python", "TypeScript", "JavaScript", "LaTeX"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Does Claude Job Copilot apply to jobs automatically?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. It can assist with supported browser forms, but users should review every answer and remain involved in sensitive steps such as authentication and verification. Portal access and automation must follow each site's terms." } },
+      { "@type": "Question", "name": "Does it guarantee an ATS-friendly resume or an interview?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. It can tailor LaTeX CVs and check their extracted PDF text, but those checks cannot guarantee compatibility with every applicant tracking system or a successful application. Verify all generated claims before submitting." } },
+      { "@type": "Question", "name": "Is my data hosted by this project?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. This is a local repository workflow, not a hosted service. Optional AI features may send task content to the provider you configure. Keep credentials in a local, gitignored environment file and do not push personal job-search data to a public fork." } },
+      { "@type": "Question", "name": "Is this project affiliated with Anthropic or job portals?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Claude Job Copilot is an independent project and is not affiliated with or endorsed by Anthropic, Google, or any job portal." } }
+    ]
+  }
+  </script>
+  <style>
+    :root { color-scheme: light; --ink: #17211d; --muted: #52635b; --green: #245c45; --paper: #f7f8f4; --line: #dce4dc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: var(--green); }
+    .wrap { width: min(940px, calc(100% - 2rem)); margin: 0 auto; }
+    header { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+    header a { font-weight: 750; text-decoration: none; }
+    main { padding: 4rem 0 3rem; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 2rem; align-items: center; }
+    h1 { max-width: 720px; margin: 0 0 1rem; font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1.05; letter-spacing: -.045em; }
+    h2 { margin-top: 2.8rem; font-size: 1.65rem; line-height: 1.2; }
+    h3 { margin-bottom: .35rem; }
+    .lead { max-width: 700px; color: var(--muted); font-size: 1.2rem; }
+    .mascot { width: 140px; height: auto; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0; }
+    .button { display: inline-block; padding: .7rem 1rem; border: 1px solid var(--green); border-radius: .55rem; background: var(--green); color: white; font-weight: 700; text-decoration: none; }
+    .button.secondary { background: transparent; color: var(--green); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .card { padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: .7rem; background: white; }
+    .card h3 { margin-top: 0; }
+    .note { padding: 1rem 1.2rem; border-left: 4px solid var(--green); background: #edf3ee; }
+    footer { padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+    @media (max-width: 580px) { .hero { grid-template-columns: 1fr; } .mascot { width: 90px; grid-row: 1; } main { padding-top: 2.5rem; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><a href="./">Claude Job Copilot</a></div></header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p><strong>Open source · Local-first · Built on Claude Code</strong></p>
+        <h1 id="page-title">A practical AI copilot for your job search</h1>
+        <p class="lead">Find relevant roles, understand your fit, tailor your CV and cover letter, and keep applications moving—with a workflow you run on your own machine.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/Nikhil-K-u/claude-job-copilot">Explore the project on GitHub</a>
+          <a class="button secondary" href="https://github.com/Nikhil-K-u/claude-job-copilot/blob/main/SETUP.md">Read the setup guide</a>
+        </div>
+      </div>
+      <img class="mascot" src="https://raw.githubusercontent.com/Nikhil-K-u/claude-job-copilot/main/assets/mascot/pip_flight_loop.gif" alt="Pip, the Claude Job Copilot project mascot" width="140" height="140">
+    </section>
+
+    <section aria-labelledby="how-title">
+      <h2 id="how-title">From job discovery to interview preparation</h2>
+      <div class="grid">
+        <article class="card"><h3>Search and organize</h3><p>Search supported job portals and public employer ATS boards, then deduplicate and enrich the results.</p></article>
+        <article class="card"><h3>Rank roles by fit</h3><p>Compare opportunities with your own experience, skills, preferences, and career goals.</p></article>
+        <article class="card"><h3>Tailor application documents</h3><p>Draft role-specific LaTeX CVs and cover letters, review them, and check compiled PDF text.</p></article>
+        <article class="card"><h3>Prepare and follow up</h3><p>Build interview notes, track outcomes, and assist with supported application and follow-up tasks.</p></article>
+      </div>
+      <p class="note"><strong>Workflow:</strong> <code>/setup</code> → <code>/scrape</code> → <code>/rank</code> → <code>/apply</code> → <code>/interview</code> and <code>/outcome</code>.</p>
+    </section>
+
+    <section aria-labelledby="who-title">
+      <h2 id="who-title">Who this job-search assistant is for</h2>
+      <p>Claude Job Copilot is for job seekers comfortable with a command-line workflow who want to adapt an AI-assisted job search to their own profile, target roles, locations, and document templates. The repository includes India and global sources alongside Danish portal examples; coverage depends on configuration and source availability.</p>
+    </section>
+
+    <section aria-labelledby="stack-title">
+      <h2 id="stack-title">Requirements and integrations</h2>
+      <p>Run it with <a href="https://claude.com/claude-code">Claude Code</a>, Python 3.10+, and <a href="https://bun.sh">Bun</a> for the portal command-line tools. A LaTeX distribution is needed to compile CVs and cover letters. Gemini API access, Chrome browser workflows, and Ollama are optional integrations.</p>
+      <p>This is a local command-line project, not a hosted job board or SaaS product. Some features require separate accounts, credentials, or browser setup. Start with the <a href="https://github.com/Nikhil-K-u/claude-job-copilot/blob/main/README.md">feature overview</a> and <a href="https://github.com/Nikhil-K-u/claude-job-copilot/blob/main/SETUP.md">installation guide</a>.</p>
+    </section>
+
+    <section aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <h3>Does Claude Job Copilot apply to jobs automatically?</h3>
+      <p>No. It can assist with supported browser forms, but users should review every answer and remain involved in sensitive steps such as authentication and verification. Portal access and automation must follow each site's terms.</p>
+      <h3>Does it guarantee an ATS-friendly resume or an interview?</h3>
+      <p>No. It can tailor LaTeX CVs and check their extracted PDF text, but those checks cannot guarantee compatibility with every applicant tracking system or a successful application. Verify all generated claims before submitting.</p>
+      <h3>Is my data hosted by this project?</h3>
+      <p>No. This is a local repository workflow, not a hosted service. Optional AI features may send task content to the provider you configure. Keep credentials in a local, gitignored environment file and do not push personal job-search data to a public fork.</p>
+      <h3>Is this project affiliated with Anthropic or job portals?</h3>
+      <p>No. Claude Job Copilot is an independent project and is not affiliated with or endorsed by Anthropic, Google, or any job portal.</p>
+    </section>
+
+    <section aria-labelledby="start-title">
+      <h2 id="start-title">Get started with the open-source project</h2>
+      <p>Review the privacy guidance before adding your CV or application history. A fork of a public GitHub repository is public; use a private copy for personal job-search data.</p>
+      <div class="actions"><a class="button" href="https://github.com/Nikhil-K-u/claude-job-copilot">View source code</a><a class="button secondary" href="https://github.com/Nikhil-K-u/claude-job-copilot/blob/main/FAQ.md">More questions and answers</a></div>
+    </section>
+  </main>
+  <footer><div class="wrap">Independent open-source software · <a href="https://github.com/Nikhil-K-u/claude-job-copilot/blob/main/LICENSE">MIT License</a> · Maintained by <a href="https://github.com/Nikhil-K-u">Nikhil Kumar</a></div></footer>
+</body>
+</html>
