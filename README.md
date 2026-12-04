@@ -1,19 +1,65 @@
 <p align="center">
-  <img src="assets/mascot/pip_flight_loop.gif" alt="Pip, the courier bird" width="180">
+  <img src="assets/mascot/pip_flight_loop.gif" alt="Pip, the courier bird" width="120">
 </p>
 
 <h1 align="center">Claude Job Copilot</h1>
 
 <p align="center">
-  <i>An AI job-search copilot that runs on your own machine: it finds jobs, tailors your CV, fills applications and follows up.</i>
+  <b>Paste a job link, get a tailored one-page CV and cover letter that only claim what you've actually done.</b><br>
+  <i>An open-source job-search copilot built on Claude Code, with first-class support for the Indian job market (Naukri, Instahyre, Weekday, 140+ employer career boards).</i>
 </p>
 
 <p align="center">
+  <a href="https://github.com/Nikhil-K-u/claude-job-copilot/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Nikhil-K-u/claude-job-copilot?style=social"></a>
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg">
   <img alt="Built on Claude Code" src="https://img.shields.io/badge/built%20on-Claude%20Code-d97757">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3776ab">
-  <img alt="Bun" src="https://img.shields.io/badge/runtime-Bun-black">
 </p>
+
+<p align="center">
+  <a href="#try-it-in-5-minutes">Try it in 5 minutes</a> ·
+  <a href="#what-it-does">What it does</a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="FAQ.md">FAQ</a>
+</p>
+
+## Why
+
+Applying for jobs properly is slow: you read the posting, decide if it's worth it, rewrite your CV for it, write a cover letter, fill yet another ATS form, then chase replies. Doing that 50 times is a part-time job. Copilot does the busywork and leaves the decisions to you:
+
+- **`/apply <job-url>`** checks your fit first, then writes a one-page LaTeX CV and cover letter for that job, has a second agent review them, compiles the PDFs and checks what an ATS parser will read.
+- **`/scrape` + `/rank`** pull new postings from LinkedIn, Naukri alerts, Instahyre, Weekday and the Greenhouse/Lever/Workday boards of 140+ employers, drop duplicates, and give you a ranked shortlist with the strengths and gaps for each job.
+- **No fabrication.** Every line in a CV or form answer must trace back to your own profile. Gaps stay visible.
+- **Runs on your machine.** Your CV, keys and passwords stay local. Nothing ships with personal data.
+
+<p align="center">
+  <img src="assets/demo/sample_cv.png" alt="Example one-page CV generated from the sample profile" width="560"><br>
+  <sub>A one-page CV in the Jake's Resume layout, compiled from the bundled example profile. Every tailored CV is verified to stay exactly one page.</sub>
+</p>
+
+## Try it in 5 minutes
+
+You only need [Claude Code](https://claude.com/claude-code) and a LaTeX install for the core loop. Portals, Gemini, Chrome autofill and Ollama are all optional extras you can add later.
+
+```bash
+git clone https://github.com/Nikhil-K-u/claude-job-copilot.git
+cd claude-job-copilot
+claude
+```
+
+Then, inside Claude Code:
+
+```
+/setup               # paste your CV or LinkedIn export; builds your profile
+/apply <job-url>     # fit check, tailored CV + cover letter, verified PDFs
+```
+
+If this saves you an evening of CV rewriting, a ⭐ helps other job seekers find it.
+
+> [!NOTE]
+> `/setup` writes your personal details into tracked files. Keep your own copy in a **private** repository; [SETUP.md section 8](SETUP.md#8-keeping-your-copy-safe) shows how in two minutes.
+
+## About this project
 
 Claude Job Copilot turns [Claude Code](https://claude.com/claude-code) into a complete job-application assistant. It extends [**ai-job-search** by Mads Lorentzen](https://github.com/MadsLorentzen/ai-job-search) (the fit evaluation, drafter-reviewer `/apply` pipeline and LaTeX verification loop all come from there) and adds what a high-volume search in **India and abroad** needs: Indian job portals, direct employer career-board search, a Gemini-backed page reader and form autofill, browser apply agents, URL safety checks, Gmail status sync and LinkedIn referral outreach.
 
@@ -27,12 +73,13 @@ Claude Job Copilot turns [Claude Code](https://claude.com/claude-code) into a co
 - [The pipeline](#the-pipeline)
 - [What this fork adds](#what-this-fork-adds)
 - [Prerequisites](#prerequisites)
-- [Quick start](#quick-start)
+- [Full setup](#full-setup)
 - [Commands](#commands)
 - [Repo layout](#repo-layout)
 - [Safety and honesty rules](#safety-and-honesty-rules)
 - [Customizing](#customizing)
 - [Tips](#tips)
+- [Contributing](#contributing)
 - [Credits](#credits)
 - [License](#license)
 
@@ -82,7 +129,7 @@ On top of the upstream framework:
 - **Recommended**: a [Gemini API key](https://aistudio.google.com/apikey) (the free tier works), Google Chrome with the [Claude in Chrome](https://claude.com/chrome) extension for browser applying, and `pip install pypdf` for the ATS text check.
 - **Optional**: [Ollama](https://ollama.com) for the login supervisor, plus the Gmail and Notion connectors in Claude for `/gmail-sync` and `/notion-sync`.
 
-## Quick start
+## Full setup
 
 ### 1. Fork and clone
 
@@ -194,6 +241,10 @@ Salary benchmarking works with any data you provide (see `tools/README_SALARY_TO
 - **Profile depth beats everything.** Describe what you actually built, with tools and numbers. A thin profile gives you generic applications.
 - **Responses matter more than volume.** Cold applications alone rarely get interviews. Start each session with `/gmail-sync`, `tools/action_items.py` and `/outreach`.
 - **Batch, then clear.** Apply in batches through the subagents and run `/compact` every few applications to keep the session lean.
+
+## Contributing
+
+Issues and pull requests are welcome, especially new job-board skills (`/add-portal` generates a starting point), CV templates (`/add-template`), and reports of portals that broke. If you've landed interviews with it, an issue telling the story helps a lot.
 
 ## Credits
 
